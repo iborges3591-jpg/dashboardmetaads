@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Meta Ads — Arraes & Centeno Advocacia</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #1B3464;
+  --navy-dk: #112244;
+  --teal:    #1B6B5B;
+  --teal-lt: #2d9178;
+  --gold:    #D4A017;
+  --white:   #ffffff;
+  --bg:      #EEF2F7;
+  --border:  #dde3ed;
+  --muted:   #6b7a99;
+  --shadow:  0 2px 14px rgba(27,52,100,.10);
+  --c-ex:    #059669; /* excelente  ≤ R$5   */
+  --c-bom:   #0891b2; /* bom        ≤ R$10  */
+  --c-reg:   #d97706; /* regular    ≤ R$20  */
+  --c-caro:  #dc2626; /* caro       > R$20  */
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  min-height: 100vh;
+}
+
+/* ══ TOPBAR ══ */
+.topbar {
+  background: var(--navy-dk);
+  padding: 0 28px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+
+.topbar-logo {
+  height: 52px;
+  width: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.topbar-logo img {
+  height: 52px;
+  max-width: 130px;
+  object-fit: contain;
+}
+
+.topbar-logo .fallback {
+  text-align: center;
+}
+
+.topbar-logo .fallback .b1 { font-size: 11px; font-weight: 900; color: #fff; letter-spacing: .05em; }
+.topbar-logo .fallback .b2 { font-size: 8px; font-weight: 500; color: rgba(255,255,255,.5); letter-spacing: .15em; }
+
+.topbar-divider { width: 1px; height: 36px; background: rgba(255,255,255,.12); flex-shrink: 0; }
+
+.topbar-info .ti-title { font-size: 15px; font-weight: 800; color: #fff; }
+.topbar-info .ti-sub   { font-size: 10px; font-weight: 500; color: rgba(255,255,255,.5); margin-top: 2px; }
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,.8);
+}
+
+.meta-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 6px #34d399; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.5;} }
+
+/* ══ MAIN WRAPPER ══ */
+.wrapper { padding: 22px 28px 48px; max-width: 1400px; margin: 0 auto; }
+
+/* ══ SECTION TITLE ══ */
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ══ FILTERS ══ */
+.filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+.filter-group:first-child { flex-shrink: 1; min-width: 0; overflow: hidden; }
+.filter-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+
+.pill {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+
+.pill:hover { border-color: var(--navy); color: var(--navy); }
+
+.pill.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.pill.cat-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.date-input {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .15s;
+}
+.date-input:focus { border-color: var(--navy); }
+.date-sep { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+/* ══ KPI ROW ══ */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  border-top: 3px solid var(--navy);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.kpi-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(27,52,100,.14); }
+.kpi-card.teal { border-top-color: var(--teal); }
+.kpi-card.gold { border-top-color: var(--gold); }
+.kpi-card.ex   { border-top-color: var(--c-ex); }
+.kpi-card.reg  { border-top-color: var(--c-reg); }
+
+.kpi-lbl   { font-size: 9.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 6px; }
+.kpi-val   { font-size: 24px; font-weight: 800; color: var(--navy); line-height: 1; }
+.kpi-sub   { font-size: 10px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+.kpi-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-top: 5px; }
+.kpi-badge.up   { background: rgba(5,150,105,.1); color: #059669; }
+.kpi-badge.down { background: rgba(220,38,38,.08); color: #dc2626; }
+
+/* ══ INTELLIGENCE BAR ══ */
+.intel-bar {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.intel-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,.8);
+}
+
+.intel-item .ii-icon { font-size: 16px; }
+.intel-item strong { color: #fff; font-weight: 800; }
+.intel-item .ii-divider { width: 1px; height: 20px; background: rgba(255,255,255,.12); }
+
+/* ══ CARDS GRID ══ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.ad-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-card:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(27,52,100,.16); }
+.ad-card.hidden { display: none; }
+.ad-card.best-performer { border: 2px solid var(--gold); }
+
+/* Image area */
+.ad-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #1B3464;
+}
+
+.ad-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gradient overlay on real photos so badges are readable */
+.ad-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.55) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.ad-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+.ad-placeholder .ap-headline {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.35;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+  margin-bottom: 8px;
+}
+
+.ad-placeholder .ap-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ap-ig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  transition: background .2s;
+}
+
+.ap-ig-btn:hover { background: rgba(255,255,255,.28); }
+
+.ad-num-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.best-crown {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--gold);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  display: none;
+}
+
+.ad-card.best-performer .best-crown { display: block; }
+
+/* Card body */
+.ad-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; }
+
+.ad-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.cat-apo { background: rgba(27,52,100,.1); color: var(--navy); }
+.cat-aux { background: rgba(27,107,91,.1); color: var(--teal); }
+  .cat-pen { background: rgba(124,58,237,.12); color: #6d28d9; } .mh-cat.pen { background: rgba(196,181,253,.2); color: #c4b5fd; }
+  .cat-trab { background: rgba(212,160,23,.18); color: #8a6200; }
+
+.ad-headline-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+/* Metrics grid inside card */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.metric-box {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.mb-val { font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1; }
+.mb-lbl { font-size: 9px; font-weight: 600; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: .06em; }
+
+.cost-box {
+  grid-column: span 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.cost-box .cb-label { font-size: 10px; font-weight: 600; color: var(--muted); }
+.cost-box .cb-val   { font-size: 16px; font-weight: 800; }
+.cost-box .cb-eff   { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+
+/* Sparkline */
+.sparkline-wrap {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.spark-title { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+.spark-canvas { height: 48px !important; }
+
+/* spent row */
+.spent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.sr-label { font-size: 10px; font-weight: 600; color: var(--muted); }
+.sr-val   { font-size: 14px; font-weight: 800; color: var(--navy); }
+
+/* ══ CARD HOVER HINT ══ */
+.ad-card { cursor: default; }
+.card-click-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--teal);
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .15s;
+}
+.card-click-hint:hover { color: var(--navy); }
+
+/* Botão explícito de análise completa */
+.card-open-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: background .15s, transform .15s;
+}
+.card-open-btn:hover {
+  background: var(--teal);
+  transform: translateY(-1px);
+}
+
+/* ══ IMAGE DATA OVERLAY ══ */
+.ad-img-wrap { cursor: pointer; }
+
+.img-overlay-data {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 16, 32, .93);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  transform: scale(.97);
+}
+.img-overlay-data.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: scale(1);
+}
+
+.iod-close {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: rgba(255,255,255,.12);
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-family: inherit;
+  transition: background .15s;
+  z-index: 10;
+}
+.iod-close:hover { background: rgba(255,255,255,.3); }
+
+.iod-big-num {
+  font-size: 52px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.iod-big-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: rgba(255,255,255,.55);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+.iod-eff-chip {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.iod-mini-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+.iod-mini-box {
+  flex: 1;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.iod-mini-val { font-size: 14px; font-weight: 800; color: #fff; line-height: 1; }
+.iod-mini-lbl { font-size: 8px;  font-weight: 600; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
+
+.iod-btn {
+  background: rgba(255,255,255,.1);
+  border: 1.5px solid rgba(255,255,255,.25);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 9px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transition: background .15s, border-color .15s;
+  width: 100%;
+}
+.iod-btn:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }
+
+/* ══ MODAL ══ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,20,40,.72);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  padding: 24px;
+  overflow-y: auto;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 940px;
+  width: 100%;
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+  overflow: hidden;
+  animation: modalIn .22s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes modalIn {
+  from { transform: scale(.93) translateY(12px); opacity:0; }
+  to   { transform: scale(1)   translateY(0);    opacity:1; }
+}
+
+/* Modal header */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--navy-dk);
+}
+
+.modal-header-left { display: flex; align-items: center; gap: 12px; }
+.modal-header .mh-cat {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.mh-cat.apo { background: rgba(165,180,252,.2); color: #a5b4fc; }
+.mh-cat.aux { background: rgba(45,145,120,.25); color: #6ee7d4; }
+
+.modal-header .mh-num { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.5); }
+.modal-close {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+  font-family: inherit;
+}
+.modal-close:hover { background: rgba(255,255,255,.22); }
+
+/* Modal body */
+.modal-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 300px;
+}
+
+/* Left: image */
+.modal-img-col {
+  position: relative;
+  background: var(--navy-dk);
+  overflow: hidden;
+}
+
+.modal-img-col img:not(.m-blur-bg) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  z-index: 1;
+}
+
+/* Blur-behind: mesma imagem, desfocada e escurecida como fundo */
+.m-blur-bg {
+  position: absolute !important;
+  inset: -30px !important;
+  width: calc(100% + 60px) !important;
+  height: calc(100% + 60px) !important;
+  object-fit: cover !important;
+  filter: blur(28px) brightness(0.45) saturate(1.4) !important;
+  z-index: 0 !important;
+  transform: scale(1.05) !important;
+  pointer-events: none !important;
+}
+
+.modal-img-col .m-img-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.modal-img-col::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.65) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.modal-img-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 18px;
+  z-index: 2;
+}
+
+.modal-img-headline {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.4;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+  margin-bottom: 10px;
+}
+
+.modal-ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Right: data */
+.modal-data-col {
+  padding: 20px 22px;
+  overflow-y: auto;
+}
+
+.modal-headline {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.modal-reception {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: #f7f9fc;
+  border-left: 3px solid var(--teal);
+  border-radius: 4px;
+  font-style: italic;
+}
+
+/* Big metrics */
+.modal-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mm-box {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.mm-val { font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1; }
+.mm-lbl { font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .07em; }
+
+.modal-cost-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.mcr-left .mcr-lbl { font-size: 10px; font-weight: 600; color: var(--muted); }
+.mcr-left .mcr-val { font-size: 26px; font-weight: 900; line-height: 1; margin-top: 2px; }
+.mcr-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 16px;
+  border-radius: 20px;
+}
+
+/* Daily breakdown table */
+.modal-table-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+
+.modal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-table th {
+  background: var(--navy);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: 8px 10px;
+  text-align: right;
+}
+
+.modal-table th:first-child { text-align: left; border-radius: 8px 0 0 0; }
+.modal-table th:last-child  { border-radius: 0 8px 0 0; }
+
+.modal-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.modal-table td:first-child {
+  text-align: left;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.modal-table tr:hover td { background: #f7f9fc; }
+
+.modal-table .trend-up   { color: #059669; font-size: 10px; }
+.modal-table .trend-down { color: #dc2626; font-size: 10px; }
+
+/* Chart section in modal */
+.modal-chart-section {
+  padding: 16px 22px 22px;
+  border-top: 1px solid var(--border);
+  background: #f7f9fc;
+}
+
+.modal-chart-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-chart-wrap { height: 180px; }
+
+.modal-legend {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.ml-item { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--muted); }
+.ml-dot  { width: 10px; height: 3px; border-radius: 2px; }
+
+/* ══ COMPARISON CHART ══ */
+.comparison-section {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.comp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.comp-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+.comp-sub   { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+.comp-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; color: var(--muted); }
+.leg-dot  { width: 10px; height: 10px; border-radius: 3px; }
+
+.comp-canvas-wrap { height: 240px; }
+
+/* ══ ADD PHOTOS TIP ══ */
+.tip-box {
+  background: rgba(27,107,91,.06);
+  border: 1px solid rgba(27,107,91,.2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.tip-icon { font-size: 22px; flex-shrink: 0; }
+.tip-title { font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+.tip-text  { font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.5; }
+.tip-text code { background: rgba(27,107,91,.1); padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 10px; color: var(--teal); }
+
+/* ══ RESPONSIVENESS ══ */
+
+/* ── Tablet (≤900px) ── */
+@media (max-width: 900px) {
+  .wrapper { padding: 16px; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+  .comp-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .intel-bar { gap: 14px; padding: 12px 16px; }
+}
+
+/* ── Mobile (≤600px) ── */
+@media (max-width: 600px) {
+
+  /* Prevent horizontal overflow */
+  body { overflow-x: hidden; }
+
+  /* Topbar compacto — 2 linhas */
+  .topbar {
+    height: auto;
+    min-height: 56px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topbar-logo { height: 38px; width: 90px; flex-shrink: 0; }
+  .topbar-logo img { height: 38px; max-width: 90px; }
+  .topbar-divider { display: none; }
+  .topbar-info { flex: 1; min-width: 0; }
+  .topbar-info .ti-title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-info .ti-sub   { font-size: 9px; }
+  .topbar-right { gap: 6px; }
+  .meta-badge { padding: 5px 8px; font-size: 10px; gap: 4px; }
+
+  /* Wrapper */
+  .wrapper { padding: 12px 12px 40px; }
+
+  /* Section title */
+  .section-title { font-size: 10px; margin-bottom: 10px; }
+
+  /* Filters — touch-friendly pills */
+  .filters-bar { gap: 10px; margin-bottom: 14px; }
+  .filter-group { gap: 6px; }
+  .pill {
+    padding: 10px 14px;
+    font-size: 10.5px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* KPIs: 2 colunas */
+  .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi-card { padding: 12px 14px; }
+  .kpi-val  { font-size: 20px; }
+  .kpi-sub  { font-size: 9.5px; }
+
+  /* Intelligence bar: itens empilhados */
+  .intel-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .intel-item .ii-divider { display: none; }
+
+  /* Cards: 1 coluna */
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  /* Imagem do card mais curta em mobile */
+  .ad-img-wrap { aspect-ratio: 16/9; }
+
+  /* Comparison chart */
+  .comp-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .comp-legend { flex-wrap: wrap; gap: 10px; }
+  .comp-canvas-wrap { height: 190px; }
+  .comparison-section { padding: 16px 14px; }
+
+  /* ── Modal mobile: bottom-sheet ── */
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    border-radius: 20px 20px 0 0;
+    max-width: 100%;
+    max-height: 92dvh;          /* dvh = dynamic viewport height (barra do browser) */
+    max-height: 92vh;           /* fallback */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    animation: modalInMobile .25s cubic-bezier(.34,1.2,.64,1);
+  }
+
+  @keyframes modalInMobile {
+    from { transform: translateY(44px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  /* Modal header */
+  .modal-header { padding: 14px 16px; flex-shrink: 0; }
+  .modal-header .mh-num { font-size: 11px; }
+  .modal-close { width: 36px; height: 36px; font-size: 18px; }
+
+  /* Modal body: 1 coluna — imagem no topo, dados abaixo */
+  .modal-body {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  .modal-img-col {
+    width: 100%;
+    height: 220px;
+    min-height: unset;
+  }
+  .modal-img-col img:not(.m-blur-bg) { width: 100%; height: 220px; object-fit: contain; position: relative; z-index: 1; }
+  .modal-img-col .m-img-fallback { min-height: 220px; }
+
+  /* Dados: overflow-y desligado (o .modal faz o scroll vertical); -x mantido para a tabela */
+  .modal-data-col {
+    padding: 16px 16px 20px;
+    overflow-y: visible;
+    overflow-x: auto;
+  }
+
+  .modal-headline  { font-size: 13px; }
+  .modal-reception { font-size: 10.5px; }
+
+  /* Métricas 3 colunas menores */
+  .modal-metrics { gap: 8px; margin-bottom: 10px; }
+  .mm-val { font-size: 17px; }
+  .mm-box { padding: 10px 7px; }
+  .mm-lbl { font-size: 9px; }
+
+  /* Custo big number */
+  .mcr-left .mcr-val { font-size: 22px; }
+  .mcr-badge { font-size: 11px; padding: 4px 12px; }
+
+  /* Tabela diária: scroll horizontal */
+  .modal-table { font-size: 11px; min-width: 320px; }
+  .modal-table th,
+  .modal-table td { padding: 7px 8px; }
+
+  /* Chart dentro do modal */
+  .modal-chart-section { padding: 14px 16px 20px; }
+  .modal-chart-wrap { height: 155px; }
+  .modal-legend { gap: 14px; flex-wrap: wrap; }
+}
+
+/* ── Muito pequeno (≤400px) ── */
+@media (max-width: 400px) {
+  .topbar-info .ti-title { font-size: 11px; }
+  .kpi-val  { font-size: 18px; }
+  .pill     { font-size: 10px; padding: 9px 10px; }
+  .meta-badge { display: none; }   /* economiza espaço em telas minúsculas */
+  .modal-img-col,
+  .modal-img-col img { height: 180px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ TOP BAR ═══════════════════════ -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <img src="logo.png" alt="Arraes & Centeno"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+    <div class="fallback" style="display:none;">
+      <div class="b1">ARRAES &amp; CENTENO</div>
+      <div class="b2">ADVOCACIA</div>
+    </div>
+  </div>
+
+  <div class="topbar-divider"></div>
+
+  <div class="topbar-info">
+    <div class="ti-title">Dashboard · Meta Business Suite</div>
+    <div class="ti-sub">Campanhas pagas — Maio 2026</div>
+  </div>
+
+  <div class="topbar-right">
+    <div class="meta-badge">
+      <div class="meta-dot"></div>
+      Dados ao vivo
+    </div>
+    <div class="meta-badge" id="topbar-date-badge">—</div> <a href="historico.html" style="background:#D4A017;color:#112244;font-weight:800;font-size:14px;padding:10px 18px;border-radius:10px;text-decoration:none;margin-left:12px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35);">📊 VER HISTÓRICO</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<div class="wrapper">
+
+
+  <!-- ── FILTROS ── -->
+  <div class="section-title">🗓️ Filtrar período</div>
+  <div class="filters-bar">
+    <div class="filter-group" style="flex-wrap:wrap;gap:8px;">
+      <span class="filter-label">Data:</span>
+      <button class="pill active" id="btn-todos-dias" onclick="setAllDates()">Todos os dias</button>
+      <input type="date" id="date-from" class="date-input" onchange="onDateRangeChange()" title="De">
+      <span class="date-sep">→</span>
+      <input type="date" id="date-to"   class="date-input" onchange="onDateRangeChange()" title="Até">
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Campanha:</span>
+      <button class="pill" id="cat-btn-todos" onclick="setCat('todos')">Todas</button>
+      <button class="pill" id="cat-btn-apo"   onclick="setCat('apo')">Aposentadoria PcD</button>
+      <button class="pill" id="cat-btn-aux"   onclick="setCat('aux')">Auxílio-Acidente</button>
+      <button class="pill" id="cat-btn-trab"  onclick="setCat('trab')">Ação Trabalhista</button>
+      <button class="pill" id="cat-btn-pen"  onclick="setCat('pen')">Pensão por Morte</button>
+    </div>
+  </div>
+
+  <!-- ── KPIs ── -->
+  <div class="section-title">📊 Resumo do período</div>
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-lbl">Total Investido</div>
+      <div class="kpi-val" id="kpi-spent">—</div>
+      <div class="kpi-sub" id="kpi-spent-sub">—</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-lbl">Total Conversas</div>
+      <div class="kpi-val" id="kpi-convs">—</div>
+      <div class="kpi-sub" id="kpi-convs-sub">—</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-lbl">Custo Médio / Conversa</div>
+      <div class="kpi-val" id="kpi-cpc">—</div>
+      <div class="kpi-sub" id="kpi-cpc-sub">—</div>
+    </div>
+    <div class="kpi-card ex">
+      <div class="kpi-lbl">Total Visualizações</div>
+      <div class="kpi-val" id="kpi-views">—</div>
+      <div class="kpi-sub" id="kpi-views-sub">—</div>
+    </div>
+    <div class="kpi-card reg">
+      <div class="kpi-lbl">Total Cliques</div>
+      <div class="kpi-val" id="kpi-clicks">—</div>
+      <div class="kpi-sub" id="kpi-clicks-sub">CTR médio</div>
+    </div>
+  </div>
+
+  <!-- ── INTELLIGENCE BAR ── -->
+  <div class="intel-bar" id="intel-bar">
+    <div class="intel-item"><span class="ii-icon">⏳</span> Carregando análise…</div>
+  </div>
+
+  <!-- ── AD CARDS ── -->
+  <div class="section-title">📢 Anúncios ativos</div>
+  <div class="cards-grid" id="cards-grid"></div>
+
+  <!-- ── PAUSED / DEACTIVATED ── -->
+  <div class="section-title">⏸️ Anúncios pausados / desativados</div>
+  <div id="paused-sec" style="margin-bottom:28px"><div style="opacity:.7;padding:8px 0">Carregando…</div></div>
+
+  <!-- ── COMPARISON CHART ── -->
+  <div class="section-title">📈 Comparativo de desempenho</div>
+  <div class="comparison-section">
+    <div class="comp-header">
+      <div>
+        <div class="comp-title">Conversas vs. Investimento por anúncio</div>
+        <div class="comp-sub" id="comp-sub-label">Período selecionado</div>
+      </div>
+      <div class="comp-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:#1B3464;"></div>Conversas</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#D4A017;"></div>Gasto (R$)</div>
+      </div>
+    </div>
+    <div class="comp-canvas-wrap"><canvas id="comp-chart"></canvas></div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<!-- ═══════════════════════ MODAL ═══════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <span class="mh-cat" id="m-cat-badge">—</span>
+        <span class="mh-num" id="m-num-badge">—</span>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <!-- Body: image + data -->
+    <div class="modal-body">
+
+      <!-- Left: image -->
+      <div class="modal-img-col" id="m-img-col">
+        <img id="m-img" src="" alt=""
+             onerror="this.style.display='none';document.getElementById('m-img-fallback').style.display='flex';">
+        <div id="m-img-fallback" class="m-img-fallback" style="display:none;"></div>
+        <div class="modal-img-overlay">
+          <div class="modal-img-headline" id="m-headline-img">—</div>
+          <a id="m-ig-link" href="#" target="_blank" class="modal-ig-link">📸 Ver no Instagram</a>
+        </div>
+      </div>
+
+      <!-- Right: data -->
+      <div class="modal-data-col">
+        <div class="modal-headline" id="m-headline">—</div>
+        <div class="modal-reception" id="m-reception">—</div>
+
+        <!-- Big metrics (period totals) -->
+        <div class="modal-metrics">
+          <div class="mm-box">
+            <div class="mm-val" id="m-views">—</div>
+            <div class="mm-lbl">Visualizações</div>
+          </div>
+          <div class="mm-box">
+            <div class="mm-val" id="m-clicks">—</div>
+            <div class="mm-lbl">Cliques</div>
+          </div>
+          <div class="mm-box" style="border-color:rgba(27,107,91,.3);">
+            <div class="mm-val" id="m-convs" style="color:var(--teal);">—</div>
+            <div class="mm-lbl">Conversas</div>
+          </div>
+        </div>
+
+        <!-- Cost -->
+        <div class="modal-cost-row" id="m-cost-row">
+          <div class="mcr-left">
+            <div class="mcr-lbl">Custo por conversa</div>
+            <div class="mcr-val" id="m-cpc">—</div>
+          </div>
+          <span class="mcr-badge" id="m-eff-badge">—</span>
+        </div>
+
+        <!-- Daily table -->
+        <div class="modal-table-title">📅 Detalhamento diário</div>
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Visualiz.</th>
+              <th>Cliques</th>
+              <th>Conversas</th>
+              <th>Custo/Conv</th>
+              <th>Investido</th>
+            </tr>
+          </thead>
+          <tbody id="m-table-body"></tbody>
+        </table>
+
+      </div>
+    </div><!-- /modal-body -->
+
+    <!-- Chart -->
+    <div class="modal-chart-section">
+      <div class="modal-chart-title">📈 Evolução diária — Conversas & Custo por Conversa</div>
+      <div class="modal-legend">
+        <div class="ml-item"><div class="ml-dot" style="background:#1B6B5B;height:3px;width:18px;"></div>Conversas iniciadas</div>
+        <div class="ml-item"><div class="ml-dot" style="background:#D4A017;height:2px;width:18px;border-top:2px dashed #D4A017;"></div>Custo por conversa (R$)</div>
+        <div class="ml-item"><div class="ml-dot" style="background:#1B3464;height:3px;width:18px;"></div>Total investido (R$)</div>
+      </div>
+      <div class="modal-chart-wrap"><canvas id="modal-chart"></canvas></div>
+    </div>
+
+  </div><!-- /modal -->
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  DADOS — adicione novos dias seguindo o mesmo padrão
+// ═══════════════════════════════════════════════════════════
+const ADS = [
+  {
+    id: 'apcd_3',
+    cat: 'apo',
+    catLabel: 'Aposentadoria PcD',
+    num: 'Anúncio #3',
+    person: 'Carolina',
+    headline: 'PcD COM 25 ANOS DE CONTRIBUIÇÃO APOSENTA NO INSS',
+    reception: '#3 Tenho dúvidas sobre a aposentadoria PCD',
+    igUrl: 'https://www.instagram.com/p/DYxV7bkp-nE/',
+    bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)',
+    imgFile: 'fotos/apcd_3.jpg',
+    daily: []
+  },
+  { id: 'apcd_25anos', cat: 'apo', catLabel: 'Aposentadoria PcD', num: 'Anúncio #19', person: 'Carolina', headline: 'TEM 25 ANOS DE INSS + 55 ANOS DE IDADE? VOCÊ PODE TER DIREITO À APOSENTADORIA PcD', reception: '#19 Tenho dúvidas sobre a aposentadoria PCD', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/apcd_25anos.png', daily: [] },
+  { id: 'apcd_lh1', cat: 'apo', catLabel: 'Aposentadoria PcD', num: 'Anúncio #30', person: 'Carolina', headline: 'PcD COM 25 ANOS DE CONTRIBUIÇÃO APOSENTA NO INSS — LIDERHUB', reception: '#30 Tenho dúvidas sobre a aposentadoria PCD', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/apcd_3.jpg', daily: [] },
+  { id: 'apcd_lh2', cat: 'apo', catLabel: 'Aposentadoria PcD', num: 'Anúncio #31', person: 'Carolina', headline: 'TEM 25 ANOS DE INSS — NOVO LIDERHUB', reception: '#31 Tenho dúvidas sobre a aposentadoria PCD', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/apcd_25anos.png', daily: [] },
+  { id: 'apcd_hernia', cat: 'apo', catLabel: 'Aposentadoria PcD', num: 'Anúncio #33', person: '', headline: 'TEM HÉRNIA DE DISCO OU FEZ ARTRODESE? VOCÊ PODE APOSENTAR MAIS CEDO COMO PCD PELO INSS', reception: '#33 Quero falar sobre a aposentadoria PcD', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/apcd_hernia.png', daily: [] },
+  { id: 'apcd_autismo', cat: 'apo', catLabel: 'Aposentadoria PcD', num: 'Anúncio #34', person: '', headline: 'AUTISTA QUE CONTRIBUIU 15 ANOS PARA O INSS PODE TER DIREITO A SE APOSENTAR', reception: '#34 Quero falar sobre a aposentadoria PcD', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/apcd_autismo.png', daily: [] },
+  { id: 'apcd_audicao', cat: 'apo', catLabel: 'Aposentadoria PcD', num: 'Anúncio #35', person: '', headline: 'TEM PERDA AUDITIVA? VOCÊ PODE APOSENTAR MAIS CEDO COMO PCD PELO INSS', reception: '#35 Quero falar sobre a aposentadoria PcD', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/apcd_audicao.png', daily: [] },
+  { id: 'aux_frig2', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #31', person: 'Priscila Arraes', headline: 'ACIDENTE NO FRIGORÍFICO? VOCÊ PODE TER DIREITO À INDENIZAÇÃO DO INSS', reception: '#31 Quero falar sobre o auxílio-acidente', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/frigorifico2.png', daily: [] },
+  { id: 'aux_clt_bat', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #37', person: '', headline: 'TRABALHADOR CLT DE BATAYPORÃ — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE', reception: '#37 Quero falar sobre o auxílio-acidente', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_bataypora.png', daily: [] },
+  { id: 'aux_clt_bela', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #38', person: '', headline: 'TRABALHADOR CLT DE BELA VISTA — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE', reception: '#38 Quero falar sobre o auxílio-acidente', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_belavista.png', daily: [] },
+  { id: 'aux_clt_soro', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #39', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE SOROCABA — INDENIZAÇÃO MENSAL DO INSS', reception: '#39 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_sorocaba.png', daily: [] },
+  { id: 'aux_clt_sjc', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #40', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE SÃO JOSÉ DOS CAMPOS — INDENIZAÇÃO MENSAL DO INSS', reception: '#40 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_sjc.png', daily: [] },
+  { id: 'aux_clt_sbc', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #41', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE SÃO BERNARDO DO CAMPO — INDENIZAÇÃO MENSAL DO INSS', reception: '#41 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_saobernardo.png', daily: [] },
+  { id: 'aux_clt_sa', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #42', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE SANTO ANDRÉ — INDENIZAÇÃO MENSAL DO INSS', reception: '#42 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_santoandre.png', daily: [] },
+  { id: 'aux_clt_mogi', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #43', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE MOGI DAS CRUZES — INDENIZAÇÃO MENSAL DO INSS', reception: '#43 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_mogi.png', daily: [] },
+  { id: 'aux_frig_sidro', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #44', person: '', headline: 'TRABALHADOR DE FRIGORÍFICO DE SIDROLÂNDIA — INDENIZAÇÃO MENSAL DO INSS', reception: '#44 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/frigorifico_sidrolandia.png', daily: [] },
+  { id: 'aux_clt_arara', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #45', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE ARARAQUARA — INDENIZAÇÃO MENSAL DO INSS', reception: '#45 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_araraquara.png', daily: [] },
+  { id: 'aux_clt_bauru', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #46', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE BAURU — INDENIZAÇÃO MENSAL DO INSS', reception: '#46 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_bauru.png', daily: [] },
+  { id: 'aux_clt_bragan', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #47', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE BRAGANÇA PAULISTA — INDENIZAÇÃO MENSAL DO INSS', reception: '#47 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_braganca.png', daily: [] },
+  { id: 'aux_clt_itu', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #48', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE ITU — INDENIZAÇÃO MENSAL DO INSS', reception: '#48 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_itu.png', daily: [] },
+  { id: 'aux_clt_jundiai', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #49', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE JUNDIAÍ — INDENIZAÇÃO MENSAL DO INSS', reception: '#49 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_jundiai.png', daily: [] },
+  { id: 'aux_clt_scarlos', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #50', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE SÃO CARLOS — INDENIZAÇÃO MENSAL DO INSS', reception: '#50 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_saocarlos.png', daily: [] },
+  { id: 'aux_clt_taubate', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #51', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE TAUBATÉ — INDENIZAÇÃO MENSAL DO INSS', reception: '#51 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_taubate.png', daily: [] },
+  { id: 'aux_clt_patos', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #52', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE PATOS DE MINAS — INDENIZAÇÃO MENSAL DO INSS', reception: '#52 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_patos.png', daily: [] },
+  { id: 'aux_clt_piraci', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #53', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE PIRACICABA — INDENIZAÇÃO MENSAL DO INSS', reception: '#53 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_piracicaba.png', daily: [] },
+  { id: 'aux_clt_marilia', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #54', person: '', headline: 'TRABALHADOR CLT ACIDENTADO DE MARÍLIA — INDENIZAÇÃO MENSAL DO INSS', reception: '#54 Quero falar sobre o auxílio-acidente.', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/clt_marilia.png', daily: [] },
+  {
+  id: 'aux_7',
+        cat: 'aux',
+        catLabel: 'Auxílio-Acidente',
+        num: 'Anúncio #3',
+        person: '',
+        headline: 'INDENIZAÇÃO DO INSS — TRABALHADOR DE FRIGORÍFICO E AÇOUGUE',
+        reception: '#7 Tenho dúvidas sobre o benefício para trabalhador de frigorífico',
+        igUrl: 'https://www.instagram.com/p/DcOwkl5gdM-/?igsi=ejN1bTc1NW5oMDB1',
+        bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)',
+        imgFile: 'fotos/aux_frigorifico.png',
+        daily: [],
+  },
+  {
+            id: 'aux_8',
+            cat: 'aux',
+            catLabel: 'Auxílio-Acidente',
+            num: 'Anúncio #4',
+            person: 'Priscila',
+            headline: 'TRABALHADOR EMBARCADO OFFSHORE — INDENIZAÇÃO DO INSS POR ACIDENTE',
+            reception: '#8 Tenho dúvidas sobre o benefício para trabalhador embarcado offshore',
+            igUrl: '',
+            bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)',
+                    imgFile: 'fotos/Trabalhador OFFSHORE.jpg',
+            daily: [],
+  },
+{
+        id: 'aux_pontapora',
+        cat: 'aux',
+        catLabel: 'Auxílio-Acidente',
+        num: 'Anúncio #9',
+        person: '',
+        headline: 'TRABALHADOR CLT DE PONTA PORÃ — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE',
+        reception: '#13 Tenho dúvidas sobre o benefício para trabalhador de Ponta Porã',
+        igUrl: '',
+        bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)',
+        imgFile: 'fotos/aux_pontapora.png',
+        daily: [],
+  },
+  {
+        id: 'aux_aquidauana',
+        cat: 'aux',
+        catLabel: 'Auxílio-Acidente',
+        num: 'Anúncio #10',
+        person: '',
+        headline: 'TRABALHADOR CLT DE AQUIDAUANA — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE',
+        reception: '#14 Tenho dúvidas sobre o benefício para trabalhador de Aquidauana',
+        igUrl: '',
+        bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)',
+        imgFile: 'fotos/aux_aquidauana.png',
+        daily: [],
+  },
+  {
+        id: 'aux_dourados',
+        cat: 'aux',
+        catLabel: 'Auxílio-Acidente',
+        num: 'Anúncio #11',
+        person: '',
+        headline: 'TRABALHADOR CLT DE DOURADOS — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE',
+        reception: '#15 Tenho dúvidas sobre o benefício para trabalhador de Dourados',
+        igUrl: '',
+        bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)',
+        imgFile: 'fotos/aux_dourados.png',
+        daily: [],
+  },
+  {
+        id: 'aux_navirai',
+        cat: 'aux',
+        catLabel: 'Auxílio-Acidente',
+        num: 'Anúncio #12',
+        person: '',
+        headline: 'TRABALHADOR CLT DE NAVIRAÍ — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE',
+        reception: '#16 Tenho dúvidas sobre o benefício para trabalhador de Naviraí',
+        igUrl: '',
+        bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)',
+        imgFile: 'fotos/aux_navirai.png',
+        daily: [],
+  },
+  {
+        id: 'aux_corumba',
+        cat: 'aux',
+        catLabel: 'Auxílio-Acidente',
+        num: 'Anúncio #13',
+        person: '',
+        headline: 'TRABALHADOR CLT DE CORUMBÁ — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE',
+        reception: '#17 Tenho dúvidas sobre o benefício para trabalhador de Corumbá',
+        igUrl: '',
+        bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)',
+        imgFile: 'fotos/aux_corumba.png',
+        daily: [],
+  },
+  { id: 'aux_maracaju2', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #20', person: '', headline: 'TRABALHADOR CLT DE MARACAJU — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE', reception: '#20 Tenho dúvidas sobre o benefício para trabalhador de Maracaju', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_maracaju.png', daily: [] },
+  { id: 'aux_inocencia2', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #21', person: '', headline: 'TRABALHADOR CLT DE INOCÊNCIA — INDENIZAÇÃO DO INSS SE VOCÊ JÁ SOFREU UM ACIDENTE', reception: '#21 Tenho dúvidas sobre o benefício para trabalhador de Inocência', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_inocencia.png', daily: [] },
+  { id: 'aux_cltnac', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #22', person: '', headline: 'TRABALHADOR CLT — NACIONAL — INDENIZAÇÃO DO INSS', reception: '#22 Tenho dúvidas sobre o benefício para trabalhador CLT', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_cltnac.png', daily: [] },
+  { id: 'aux_cltms', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #23', person: '', headline: 'TRABALHADOR CLT — MS — INDENIZAÇÃO DO INSS', reception: '#23 Tenho dúvidas sobre o benefício para trabalhador CLT de MS', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_cltms.png', daily: [] },
+  { id: 'aux_liderhub', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #24', person: '', headline: 'SEQUELAS — LIDERHUB — INDENIZAÇÃO DO INSS', reception: '#24 Tenho dúvidas sobre o benefício para quem ficou com sequelas', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_liderhub.png', daily: [] },
+  { id: 'aux_liderhub_reg', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #25', person: '', headline: 'TRABALHAVA COM CARTEIRA ASSINADA E FICOU COM SEQUELAS? INDENIZAÇÃO DO INSS (REGIONAL)', reception: '#25 Tenho dúvidas sobre o benefício para quem ficou com sequelas', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_liderhub_reg.jpg', daily: [] },
+  { id: 'aux_liderhub_ms', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #26', person: '', headline: 'SEQUELAS — LIDERHUB REGIONAL MS — INDENIZAÇÃO DO INSS', reception: '#26 Tenho dúvidas sobre o benefício para quem ficou com sequelas', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_liderhub_reg.jpg', daily: [] },
+  { id: 'aux_cltnac2', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #27', person: '', headline: 'TRABALHADOR CLT — NACIONAL — INDENIZAÇÃO DO INSS', reception: '#27 Tenho dúvidas sobre o benefício para trabalhador CLT', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_cltnac.png', daily: [] },
+  { id: 'aux_cltreg2', cat: 'aux', catLabel: 'Auxílio-Acidente', num: 'Anúncio #28', person: '', headline: 'TRABALHADOR CLT — REGIONAL — INDENIZAÇÃO DO INSS', reception: '#28 Tenho dúvidas sobre o benefício para trabalhador CLT regional', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_cltms.png', daily: [] },
+  {
+id: 'aux_motorista', cat: 'trab', catLabel: 'Ação Trabalhista', num: 'Anúncio #17', person: 'Dra. Priscila', headline: 'MOTORISTA DE CAMINHÃO — AÇÃO TRABALHISTA', reception: 'Motorista de caminhão — ação trabalhista', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/aux_motorista.png', daily: [],
+  },
+  { id: 'trab_acidente', cat: 'trab', catLabel: 'Ação Trabalhista', num: 'Anúncio #18', person: 'Dra. Priscila', headline: 'ACIDENTE DE TRABALHO — AÇÃO TRABALHISTA', reception: 'Acidente de trabalho — ação trabalhista', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)', imgFile: 'fotos/trab_acidente.png', daily: [] },
+  { id: 'trab_motorista2', cat: 'trab', catLabel: 'Ação Trabalhista', num: 'Anúncio #29', person: 'Dra. Priscila', headline: 'MOTORISTA DE CAMINHÃO — AÇÃO TRABALHISTA', reception: 'Motorista de caminhão — ação trabalhista', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #8a6200 100%)', imgFile: 'fotos/aux_motorista.png', daily: [] },
+  { id: 'pen_1211', cat: 'pen', catLabel: 'Pensão por Morte', num: 'Anúncio #32', person: '', headline: 'O PAI DO SEU FILHO FALECEU? VOCÊS PODEM TER DIREITO À PENSÃO MENSAL DO INSS', reception: '#32 Quero falar sobre a pensão por morte', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/pensao_morte_pai.png', daily: [] },
+  { id: 'pen_1611', cat: 'pen', catLabel: 'Pensão por Morte', num: 'Anúncio #36', person: '', headline: 'O PAI DO SEU FILHO FALECEU? VOCÊS PODEM TER DIREITO À PENSÃO MENSAL DO INSS', reception: '#36 Quero falar sobre a pensão por morte', igUrl: '', bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B6B5B 100%)', imgFile: 'fotos/pensao_morte.png', daily: [] },
+];
+  const ACTIVE_IDS = ['aux_corumba','aux_dourados','aux_liderhub','aux_cltreg2','aux_clt_bat','apcd_hernia','apcd_autismo','apcd_audicao','aux_clt_soro','aux_clt_sjc','aux_clt_sbc','aux_clt_sa','aux_clt_mogi','aux_frig_sidro','aux_clt_arara','aux_clt_bauru','aux_clt_bragan','aux_clt_itu','aux_clt_jundiai','aux_clt_scarlos','aux_clt_taubate','aux_clt_patos','aux_clt_piraci','aux_clt_marilia']; ADS.splice(0, ADS.length, ...ADS.filter(a => ACTIVE_IDS.includes(a.id)));
+  const NUM_LH = {apcd_lh1:'#30',apcd_lh2:'#29',aux_frig2:'#31',aux_7:'#12.1',aux_pontapora:'#18.1',aux_aquidauana:'#022.1',aux_dourados:'#15.1',aux_navirai:'#19.1',aux_corumba:'#17.1',aux_liderhub:'#7.1',aux_liderhub_ms:'#7.3',aux_cltreg2:'#27'}; ADS.forEach(a => { const n = NUM_LH[a.id]; if (n) { a.num = 'Anúncio ' + n; a.reception = a.reception.replace(/^#[0-9.]+/, n); } });
+
+// ═══════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════
+let selectedDateFrom = null;
+let selectedDateTo   = null;
+let selectedCat  = 'todos';
+const sparkCharts = {};
+let compChart = null;
+
+// ═══════════════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════════════
+function fmtR(n) { return 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fmtN(n) { return n.toLocaleString('pt-BR'); }
+function fmtK(n) { return n >= 1000 ? (n/1000).toFixed(1).replace('.',',')+'k' : fmtN(n); }
+
+function effColor(c) {
+  if (c <= 5)  return { bg:'rgba(5,150,105,.12)',  text:'#059669', label:'Excelente' };
+  if (c <= 10) return { bg:'rgba(8,145,178,.12)',  text:'#0891b2', label:'Bom' };
+  if (c <= 20) return { bg:'rgba(217,119,6,.12)',  text:'#d97706', label:'Regular' };
+  return          { bg:'rgba(220,38,38,.1)',   text:'#dc2626', label:'Caro' };
+}
+
+function ddmmToISO(ddmm) {
+  const [d, m] = ddmm.split('/');
+  return `2026-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+}
+function getRows(ad) {
+  if (!selectedDateFrom && !selectedDateTo) return ad.daily;
+  return ad.daily.filter(r => {
+    const iso = ddmmToISO(r.date);
+    if (selectedDateFrom && iso < selectedDateFrom) return false;
+    if (selectedDateTo   && iso > selectedDateTo)   return false;
+    return true;
+  });
+}
+
+function aggregate(rows) {
+  if (!rows.length) return null;
+  const views  = rows.reduce((a,r)=>a+r.views,  0);
+  const clicks = rows.reduce((a,r)=>a+r.clicks, 0);
+  const convs  = rows.reduce((a,r)=>a+r.convs,  0);
+  const spent  = rows.reduce((a,r)=>a+r.spent,  0);
+  const cpc    = convs > 0 ? spent/convs : 0;
+  return { views, clicks, convs, spent, cpc };
+}
+
+function getVisibleAds() {
+  return ADS.filter(a => selectedCat === 'todos' || a.cat === selectedCat);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  BUILD CARDS
+// ═══════════════════════════════════════════════════════════
+function buildCards() {
+  const grid = document.getElementById('cards-grid');
+
+  // Destroy old sparklines
+  Object.values(sparkCharts).forEach(c => c.destroy());
+  Object.keys(sparkCharts).forEach(k => delete sparkCharts[k]);
+
+  grid.innerHTML = '';
+
+  // Find best performer (lowest avg cpc among visible ads)
+  const visible = getVisibleAds();
+  let bestId = null, bestCpc = Infinity;
+  visible.forEach(ad => {
+    const rows = getRows(ad);
+    const agg  = aggregate(rows);
+    if (agg && agg.cpc < bestCpc) { bestCpc = agg.cpc; bestId = ad.id; }
+  });
+
+  ADS.forEach(ad => {
+    const hidden = selectedCat !== 'todos' && ad.cat !== selectedCat;
+    const rows = getRows(ad);
+    const agg  = aggregate(rows);
+    const eff  = agg ? effColor(agg.cpc) : null;
+    const isBest = ad.id === bestId;
+
+    // trend vs previous day (only when single day selected)
+    let trendHtml = '';
+    if ((selectedDateFrom || selectedDateTo) && agg) {
+      const allDates = ad.daily.map(d => d.date);
+      const singleDay = (!selectedDateFrom && !selectedDateTo) ? null : (selectedDateFrom === selectedDateTo ? selectedDateFrom : null);
+      const idx = singleDay ? allDates.indexOf(allDates.find(d => ddmmToISO(d) === singleDay)) : allDates.length - 1;
+      if (idx > 0) {
+        const prev = ad.daily[idx-1];
+        const delta = ((agg.convs - prev.convs) / Math.max(prev.convs,1)) * 100;
+        const arrow = delta >= 0 ? '▲' : '▼';
+        const color = delta >= 0 ? '#059669' : '#dc2626';
+        trendHtml = `<span style="font-size:10px;font-weight:700;color:${color};">${arrow} ${Math.abs(delta).toFixed(0)}% convs vs dia anterior</span>`;
+      }
+    }
+
+    const card = document.createElement('div');
+    card.className = 'ad-card' + (isBest ? ' best-performer' : '') + (hidden ? ' hidden' : '');
+    card.id = 'card-' + ad.id;
+
+    const overlayHtml = agg ? `
+        <!-- ── DATA OVERLAY (clique na imagem) ── -->
+        <div class="img-overlay-data" id="img-overlay-${ad.id}">
+          <button class="iod-close" onclick="event.stopPropagation();closeImgOverlay('${ad.id}')" title="Fechar">✕</button>
+          <div style="text-align:center;">
+            <div class="iod-big-num" style="color:${eff.text};">${fmtN(agg.convs)}</div>
+            <div class="iod-big-lbl">Conversas iniciadas</div>
+          </div>
+          <span class="iod-eff-chip" style="background:${eff.bg};color:${eff.text};">${eff.label} · ${fmtR(agg.cpc)}/conversa</span>
+          <div class="iod-mini-row">
+            <div class="iod-mini-box">
+              <div class="iod-mini-val">${fmtK(agg.views)}</div>
+              <div class="iod-mini-lbl">Visualizações</div>
+            </div>
+            <div class="iod-mini-box">
+              <div class="iod-mini-val">${fmtN(agg.clicks)}</div>
+              <div class="iod-mini-lbl">Cliques</div>
+            </div>
+            <div class="iod-mini-box">
+              <div class="iod-mini-val">${fmtR(agg.spent)}</div>
+              <div class="iod-mini-lbl">Investido</div>
+            </div>
+          </div>
+          <button class="iod-btn" onclick="event.stopPropagation();openModal('${ad.id}')">📊 Ver análise completa →</button>
+        </div>` : '';
+
+    card.innerHTML = `
+      <!-- Image area -->
+      <div class="ad-img-wrap" onclick="toggleImgOverlay(event,'${ad.id}')">
+        <img src="${ad.imgFile}" alt="${ad.headline}"
+             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="ad-placeholder" style="display:none;background:${ad.bgGradient};position:absolute;inset:0;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:16px;">
+          <div class="ap-headline">${ad.headline}</div>
+          <div class="ap-meta">
+            ${ad.igUrl ? `<a href="${ad.igUrl}" target="_blank" class="ap-ig-btn" onclick="event.stopPropagation()">📸 Ver no Instagram</a>` : '<span class="ap-ig-btn">📢 Meta Ads</span>'}
+            ${trendHtml}
+          </div>
+        </div>
+        <div class="ad-num-badge">${ad.num} · ${ad.catLabel}</div>
+        <div class="best-crown">🏆 Melhor anúncio</div>
+        ${overlayHtml}
+      </div>
+
+      <!-- Body -->
+      <div class="ad-body" style="cursor:pointer;" onclick="openModal('${ad.id}')">
+        <div class="ad-cat ${ad.cat === 'apo' ? 'cat-apo' : (ad.cat === 'trab' ? 'cat-trab' : (ad.cat === 'pen' ? 'cat-pen' : 'cat-aux'))}">${ad.catLabel}</div>
+        <div class="ad-headline-text">${ad.headline}</div>
+
+        ${agg ? `
+        <!-- Metrics -->
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="mb-val">${fmtK(agg.views)}</div>
+            <div class="mb-lbl">Visualizações</div>
+          </div>
+          <div class="metric-box">
+            <div class="mb-val">${fmtN(agg.clicks)}</div>
+            <div class="mb-lbl">Cliques</div>
+          </div>
+          <div class="metric-box">
+            <div class="mb-val" style="color:var(--teal);">${fmtN(agg.convs)}</div>
+            <div class="mb-lbl">Conversas</div>
+          </div>
+          <div class="cost-box" style="background:${eff.bg};">
+            <div>
+              <div class="cb-label">Custo por conversa</div>
+              <div class="cb-val" style="color:${eff.text};">${fmtR(agg.cpc)}</div>
+            </div>
+            <span class="cb-eff" style="background:${eff.bg};color:${eff.text};">${eff.label}</span>
+          </div>
+        </div>
+        <div class="spent-row">
+          <span class="sr-label">💰 Total investido no período</span>
+          <span class="sr-val">${fmtR(agg.spent)}</span>
+        </div>
+        ` : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:12px;">Sem dados para este período</div>'}
+
+        <!-- Sparkline -->
+        <div class="sparkline-wrap">
+          <div class="spark-title">📈 Conversas — evolução diária</div>
+          <canvas id="spark-${ad.id}" class="spark-canvas"></canvas>
+        </div>
+
+        <!-- Botão de análise completa -->
+        <button class="card-open-btn" onclick="event.stopPropagation();openModal('${ad.id}')">
+          📊 Ver análise completa →
+        </button>
+
+      </div>
+    `;
+
+card.dataset.cat = ad.cat; if (!grid.lastElementChild || grid.lastElementChild.dataset.cat !== ad.cat) { const h = document.createElement('div'); h.style.cssText = 'grid-column:1/-1;font-weight:800;font-size:15px;color:var(--navy);margin:14px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--gold);'; h.textContent = 'Campanha ' + ({apo:'Aposentadoria PcD',aux:'Aux.Acidente',trab:'Ação Trabalhista',pen:'Pensão por Morte'}[ad.cat] || ad.catLabel); grid.appendChild(h); }
+    grid.appendChild(card);
+
+    // Build sparkline after DOM
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`spark-${ad.id}`);
+      if (!el) return;
+      const labels   = ad.daily.map(d => d.date);
+      const convVals = ad.daily.map(d => d.convs);
+      const cpcVals  = ad.daily.map(d => d.costPerConv);
+
+      sparkCharts[ad.id] = new Chart(el, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Conversas',
+              data: convVals,
+              borderColor: '#1B6B5B',
+              backgroundColor: 'rgba(27,107,91,.08)',
+              borderWidth: 2,
+              pointRadius: 3,
+              pointBackgroundColor: '#1B6B5B',
+              fill: true,
+              tension: 0.4,
+              yAxisID: 'y',
+            },
+            {
+              label: 'Custo/Conv',
+              data: cpcVals,
+              borderColor: '#D4A017',
+              backgroundColor: 'transparent',
+              borderWidth: 1.5,
+              pointRadius: 2,
+              pointBackgroundColor: '#D4A017',
+              fill: false,
+              tension: 0.4,
+              yAxisID: 'y2',
+              borderDash: [3, 3],
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => ctx.dataset.label === 'Conversas'
+                  ? `Conversas: ${ctx.parsed.y}`
+                  : `Custo: R$ ${ctx.parsed.y.toFixed(2).replace('.', ',')}`,
+              }
+            }
+          },
+          scales: {
+            x:  { ticks: { display: false }, grid: { display: false }, border: { display: false } },
+            y:  { position: 'left',  ticks: { display: false }, grid: { display: false }, border: { display: false } },
+            y2: { position: 'right', ticks: { display: false }, grid: { display: false }, border: { display: false } },
+          }
+        }
+      });
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  KPIs
+// ═══════════════════════════════════════════════════════════
+function renderKPIs() {
+  const visible = getVisibleAds();
+  let totSpent = 0, totConvs = 0, totViews = 0, totClicks = 0;
+
+  visible.forEach(ad => {
+    const rows = getRows(ad);
+    const agg  = aggregate(rows);
+    if (!agg) return;
+    totSpent  += agg.spent;
+    totConvs  += agg.convs;
+    totViews  += agg.views;
+    totClicks += agg.clicks;
+  });
+
+  const avgCpc = totConvs > 0 ? totSpent / totConvs : 0;
+  const eff    = effColor(avgCpc);
+
+  document.getElementById('kpi-spent').textContent  = fmtR(totSpent);
+  document.getElementById('kpi-convs').textContent  = fmtN(totConvs);
+  document.getElementById('kpi-cpc').textContent    = fmtR(avgCpc);
+  document.getElementById('kpi-views').textContent  = fmtK(totViews);
+  document.getElementById('kpi-clicks').textContent = fmtN(totClicks);
+
+  document.getElementById('kpi-cpc').style.color = eff.text;
+  document.getElementById('kpi-spent-sub').textContent  = `${visible.length} anúncio${visible.length > 1 ? 's' : ''} no período`;
+  document.getElementById('kpi-convs-sub').textContent  = `Total acumulado`;
+  document.getElementById('kpi-cpc-sub').textContent    = eff.label;
+
+  const ctr = totViews > 0 ? ((totClicks / totViews) * 100).toFixed(2) : '0.00';
+  document.getElementById('kpi-clicks-sub').textContent = `CTR: ${ctr}%`;
+  document.getElementById('kpi-views-sub').textContent  = `${visible.length} anúncio${visible.length > 1 ? 's' : ''}`;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  INTELLIGENCE BAR
+// ═══════════════════════════════════════════════════════════
+function renderIntel() {
+  const visible = getVisibleAds();
+  let bestAd = null, bestCpc = Infinity;
+  let worstAd = null, worstCpc = 0;
+  let totConvs = 0, totSpent = 0;
+
+  visible.forEach(ad => {
+    const rows = getRows(ad);
+    const agg  = aggregate(rows);
+    if (!agg || agg.convs === 0) return;
+    totConvs += agg.convs;
+    totSpent += agg.spent;
+    if (agg.cpc < bestCpc)  { bestCpc  = agg.cpc;  bestAd  = ad; }
+    if (agg.cpc > worstCpc) { worstCpc = agg.cpc;  worstAd = ad; }
+  });
+
+  const bar = document.getElementById('intel-bar');
+  if (!bestAd) {
+    bar.innerHTML = '<div class="intel-item"><span class="ii-icon">📊</span> Selecione um período para ver análise.</div>';
+    return;
+  }
+
+  const roi = totSpent > 0 ? (totConvs / totSpent * 100).toFixed(1) : '0';
+
+  bar.innerHTML = `
+    <div class="intel-item">
+      <span class="ii-icon">🏆</span>
+      Melhor anúncio: <strong>${bestAd.catLabel} · ${bestAd.num}</strong> — ${fmtR(bestCpc)}/conversa
+    </div>
+    <div class="intel-item"><span class="ii-divider"></span></div>
+    <div class="intel-item">
+      <span class="ii-icon">📈</span>
+      Total conversas: <strong>${fmtN(totConvs)}</strong>
+    </div>
+    <div class="intel-item"><span class="ii-divider"></span></div>
+    <div class="intel-item">
+      <span class="ii-icon">💰</span>
+      Total investido: <strong>${fmtR(totSpent)}</strong>
+    </div>
+    ${worstAd && worstAd.id !== bestAd.id ? `
+    <div class="intel-item"><span class="ii-divider"></span></div>
+    <div class="intel-item">
+      <span class="ii-icon">⚠️</span>
+      Mais caro: <strong>${worstAd.catLabel} · ${worstAd.num}</strong> — ${fmtR(worstCpc)}/conversa
+    </div>` : ''}
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  COMPARISON CHART
+// ═══════════════════════════════════════════════════════════
+function updateCompChart() {
+  const visible = getVisibleAds();
+  const labels  = visible.map(a => a.num);
+  const convs   = visible.map(a => { const agg = aggregate(getRows(a)); return agg ? agg.convs : 0; });
+  const spent   = visible.map(a => { const agg = aggregate(getRows(a)); return agg ? +agg.spent.toFixed(2) : 0; });
+
+  document.getElementById('comp-sub-label').textContent =
+    (!selectedDateFrom && !selectedDateTo) ? 'Todos os dias' : `${selectedDateFrom||''} → ${selectedDateTo||''}`;
+
+  if (compChart) { compChart.destroy(); compChart = null; }
+
+  compChart = new Chart(document.getElementById('comp-chart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Conversas',
+          data: convs,
+          backgroundColor: 'rgba(27,52,100,.85)',
+          borderRadius: 6,
+          yAxisID: 'y',
+        },
+        {
+          label: 'Gasto (R$)',
+          data: spent,
+          backgroundColor: 'rgba(212,160,23,.85)',
+          borderRadius: 6,
+          yAxisID: 'y2',
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.dataset.label === 'Conversas'
+              ? `Conversas: ${ctx.parsed.y}`
+              : `Gasto: R$ ${ctx.parsed.y.toFixed(2).replace('.', ',')}`,
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { font: { family: 'Montserrat', size: 10, weight: '600' }, color: '#6b7a99' },
+          grid: { display: false },
+          border: { display: false }
+        },
+        y:  { position: 'left',  ticks: { display: false }, grid: { color: 'rgba(0,0,0,.05)' }, border: { display: false } },
+        y2: { position: 'right', ticks: { display: false }, grid: { display: false },            border: { display: false } },
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  FILTER HANDLERS
+// ═══════════════════════════════════════════════════════════
+function setAllDates() {
+  selectedDateFrom = null;
+  selectedDateTo   = null;
+  const fromEl = document.getElementById('date-from');
+  const toEl   = document.getElementById('date-to');
+  if (fromEl) fromEl.value = '';
+  if (toEl)   toEl.value   = '';
+  const btn = document.getElementById('btn-todos-dias');
+  if (btn) btn.classList.add('active');
+  renderAll();
+}
+function onDateRangeChange() {
+  const fromEl = document.getElementById('date-from');
+  const toEl   = document.getElementById('date-to');
+  selectedDateFrom = fromEl && fromEl.value ? fromEl.value : null;
+  selectedDateTo   = toEl   && toEl.value   ? toEl.value   : null;
+  const btn = document.getElementById('btn-todos-dias');
+  if (btn) btn.classList.toggle('active', !selectedDateFrom && !selectedDateTo);
+  renderAll();
+}
+
+function setCat(c) {
+  selectedCat = c;
+  ['todos', 'apo', 'aux', 'trab', 'pen'].forEach(id => {
+    const btn = document.getElementById(`cat-btn-${id}`);
+    if (btn) btn.classList.toggle('cat-active', id === c);
+  });
+  renderAll();
+}
+
+function renderAll() {
+  renderKPIs();
+  renderIntel();
+  buildCards();
+  updateCompChart();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  IMAGE OVERLAY TOGGLE
+// ═══════════════════════════════════════════════════════════
+function toggleImgOverlay(e, adId) {
+  e.stopPropagation();
+  // Close all other open overlays
+  document.querySelectorAll('.img-overlay-data.visible').forEach(el => {
+    if (el.id !== `img-overlay-${adId}`) el.classList.remove('visible');
+  });
+  const overlay = document.getElementById(`img-overlay-${adId}`);
+  if (overlay) overlay.classList.toggle('visible');
+}
+
+function closeImgOverlay(adId) {
+  const overlay = document.getElementById(`img-overlay-${adId}`);
+  if (overlay) overlay.classList.remove('visible');
+}
+
+// Close any open overlay when clicking elsewhere on the page
+document.addEventListener('click', () => {
+  document.querySelectorAll('.img-overlay-data.visible').forEach(el => el.classList.remove('visible'));
+});
+
+// ═══════════════════════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════════════════════
+let modalChart = null;
+
+function openModal(adId) {
+  const ad = ADS.find(a => a.id === adId);
+  if (!ad) return;
+
+  const rows = getRows(ad);
+  const agg  = aggregate(rows);
+  const eff  = agg ? effColor(agg.cpc) : null;
+
+  // Header
+  const catEl = document.getElementById('m-cat-badge');
+  if (catEl) { catEl.className = `mh-cat ${ad.cat}`; catEl.textContent = ad.catLabel; }
+  const numEl = document.getElementById('m-num-badge');
+  if (numEl) numEl.textContent = ad.num;
+
+  // Image
+  const imgEl    = document.getElementById('m-img');
+  const fallback = document.getElementById('m-img-fallback');
+  if (ad.imgFile) {
+    imgEl.src = ad.imgFile;
+    imgEl.style.display = 'block';
+    if (fallback) fallback.style.display = 'none';
+  } else {
+    imgEl.style.display = 'none';
+    if (fallback) {
+      fallback.style.display = 'flex';
+      fallback.style.background = ad.bgGradient || 'var(--navy-dk)';
+    }
+  }
+
+  // Overlay headline & IG link
+  const headImgEl = document.getElementById('m-headline-img');
+  if (headImgEl) headImgEl.textContent = ad.headline;
+  const igLink = document.getElementById('m-ig-link');
+  if (igLink && ad.igUrl) { igLink.href = ad.igUrl; igLink.style.display = 'inline-flex'; }
+  else if (igLink) igLink.style.display = 'none';
+
+  // Data column
+  document.getElementById('m-headline').textContent  = ad.headline;
+  document.getElementById('m-reception').textContent = ad.reception || '';
+
+  if (agg) {
+    document.getElementById('m-views').textContent   = fmtK(agg.views);
+    document.getElementById('m-clicks').textContent  = fmtN(agg.clicks);
+    document.getElementById('m-convs').textContent   = fmtN(agg.convs);
+
+    const cpcEl = document.getElementById('m-cpc');
+    if (cpcEl) { cpcEl.textContent = fmtR(agg.cpc); cpcEl.style.color = eff.text; }
+
+    const costRow = document.getElementById('m-cost-row');
+    if (costRow) costRow.style.background = eff.bg;
+
+    const effBadge = document.getElementById('m-eff-badge');
+    if (effBadge) {
+      effBadge.textContent         = eff.label;
+      effBadge.style.background    = eff.bg;
+      effBadge.style.color         = eff.text;
+    }
+  }
+
+  // Daily table
+  const tbody = document.getElementById('m-table-body');
+  if (tbody) {
+    tbody.innerHTML = '';
+    rows.forEach((row, i) => {
+      const prev  = i > 0 ? rows[i - 1] : null;
+      const trend = prev
+        ? (row.convs > prev.convs
+            ? '<span class="trend-up">▲</span>'
+            : row.convs < prev.convs
+              ? '<span class="trend-down">▼</span>'
+              : '—')
+        : '—';
+      const effRow = effColor(row.costPerConv);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${row.date}</td>
+        <td>${fmtK(row.views)}</td>
+        <td>${fmtN(row.clicks)}</td>
+        <td>${fmtN(row.convs)} ${trend}</td>
+        <td style="color:${effRow.text};font-weight:800;">${fmtR(row.costPerConv)}</td>
+        <td>${fmtR(row.spent)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Modal trend chart
+  if (modalChart) { modalChart.destroy(); modalChart = null; }
+  const mCanvas = document.getElementById('modal-chart');
+  if (mCanvas) {
+    modalChart = new Chart(mCanvas, {
+      type: 'line',
+      data: {
+        labels: rows.map(d => d.date),
+        datasets: [
+          {
+            label: 'Conversas',
+            data: rows.map(d => d.convs),
+            borderColor: '#1B6B5B',
+            backgroundColor: 'rgba(27,107,91,.1)',
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointBackgroundColor: '#1B6B5B',
+            fill: true,
+            tension: 0.4,
+            yAxisID: 'y',
+          },
+          {
+            label: 'Custo/Conv (R$)',
+            data: rows.map(d => d.costPerConv),
+            borderColor: '#D4A017',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointBackgroundColor: '#D4A017',
+            fill: false,
+            tension: 0.4,
+            yAxisID: 'y2',
+            borderDash: [4, 4],
+          },
+          {
+            label: 'Investido (R$)',
+            data: rows.map(d => d.spent),
+            borderColor: '#1B3464',
+            backgroundColor: 'transparent',
+            borderWidth: 1.5,
+            pointRadius: 3,
+            pointBackgroundColor: '#1B3464',
+            fill: false,
+            tension: 0.4,
+            yAxisID: 'y2',
+            borderDash: [2, 5],
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                if (ctx.dataset.label === 'Conversas') return `Conversas: ${ctx.parsed.y}`;
+                if (ctx.dataset.label === 'Custo/Conv (R$)') return `Custo: R$ ${ctx.parsed.y.toFixed(2)}/conv`;
+                if (ctx.dataset.label === 'Investido (R$)') return `Investido: R$ ${ctx.parsed.y.toFixed(2)}`;
+                return ctx.dataset.label;
+              },
+            },
+          },
+        },
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: {
+            ticks: { color: '#8899aa', font: { size: 11 } },
+            grid:  { color: 'rgba(255,255,255,.06)' },
+          },
+          y: {
+            position: 'left',
+            ticks: { color: '#1B6B5B', font: { size: 11 } },
+            grid:  { color: 'rgba(255,255,255,.06)' },
+            title: { display: true, text: 'Conversas', color: '#1B6B5B', font: { size: 11 } },
+          },
+          y2: {
+            position: 'right',
+            ticks: { color: '#D4A017', font: { size: 11 } },
+            grid:  { display: false },
+            title: { display: true, text: 'R$', color: '#D4A017', font: { size: 11 } },
+          },
+        },
+      },
+    });
+  }
+
+  // Show overlay
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  if (modalChart) { modalChart.destroy(); modalChart = null; }
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  INITIALIZATION
+// ═══════════════════════════════════════════════════════════
+// Day-of-week labels for dynamic pills
+const DOW = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+function initDatePicker(data) {
+  // Determine min and max dates from data
+  const allDates = [];
+  Object.keys(data).forEach(k => {
+    if (Array.isArray(data[k])) data[k].forEach(r => allDates.push(ddmmToISO(r.date)));
+  });
+  if (!allDates.length) return;
+  allDates.sort();
+  const minDate = allDates[0];
+  const maxDate = allDates[allDates.length - 1];
+  const fromEl = document.getElementById('date-from');
+  const toEl   = document.getElementById('date-to');
+  if (fromEl) { fromEl.min = minDate; fromEl.max = maxDate; }
+  if (toEl)   { toEl.min   = minDate; toEl.max   = maxDate; }
+}
+
+(function init() {
+  // Set topbar date badge
+  const now       = new Date();
+  const formatted = now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const dateBadge = document.getElementById('topbar-date-badge');
+  if (dateBadge) dateBadge.textContent = `Atualizado: ${formatted}`;
+
+  const catBtnTodos = document.getElementById('cat-btn-todos');
+  if (catBtnTodos) catBtnTodos.classList.add('cat-active');
+
+  // Load data.json (auto-updated by GitHub Actions every day)
+  fetch('data.json?v=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      // Inject daily arrays into ADS
+      ADS.forEach(ad => {
+        if (Array.isArray(data[ad.id])) ad.daily = data[ad.id];
+      });
+      // Build date filter pills from real data
+      initDatePicker(data);
+      // Update "last updated" badge if present in JSON
+      if (data.ultima_atualizacao && dateBadge) {
+        dateBadge.textContent = `Atualizado: ${data.ultima_atualizacao}`;
+      }
+      renderAll();
+    })
+    .catch(err => {
+      // Fallback: render with whatever is in ADS (e.g. when opened locally)
+      console.warn('data.json não encontrado — usando dados embutidos.', err);
+      renderAll();
+    });
+})();
+
+/* ── Blur-behind para imagem do modal ── */
+(function() {
+  function applyBlur() {
+    const imgCol = document.querySelector('.modal-img-col');
+    if (!imgCol || imgCol.querySelector('.m-blur-bg')) return;
+    const mainImg = imgCol.querySelector('img');
+    if (!mainImg || !mainImg.src) return;
+    const blur = document.createElement('img');
+    blur.className = 'm-blur-bg';
+    blur.src = mainImg.src;
+    blur.setAttribute('aria-hidden','true');
+    blur.setAttribute('alt','');
+    imgCol.insertBefore(blur, mainImg);
+  }
+  const obs = new MutationObserver(function(mutations) {
+    mutations.forEach(function(m) {
+      if (m.addedNodes.length) applyBlur();
+    });
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script>
+(function(){
+  var css='.pz-sum{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.pz-chip{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow);min-width:150px}.pz-chip small{display:block;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}.pz-chip b{font-size:20px;color:var(--navy)}'
+  +'.pz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}'
+  +'.pz-card{background:#fff;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:5px solid #94a3b8;padding:16px 18px;display:flex;flex-direction:column;gap:12px}'
+  +'.pz-card.arq{border-left-color:#dc2626}.pz-card.rec{border-left-color:#d97706}'
+  +'.pz-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}'
+  +'.pz-title{font-size:14px;font-weight:700;line-height:1.3;color:var(--navy)}.pz-sub{font-size:11px;color:var(--muted);margin-top:3px}'
+  +'.pz-badge{font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#eef2f7;color:#475569;white-space:nowrap}.pz-card.arq .pz-badge{background:#fee2e2;color:#b91c1c}'
+  +'.pz-stop{background:#f8fafc;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}.pz-stop small{font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;display:block}.pz-stop b{font-size:16px;color:var(--navy)}.pz-stop .r{text-align:right}.pz-stop .r b{font-size:13px;color:var(--muted);font-weight:600}'
+  +'.pz-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.pz-m div{border-top:1px solid var(--border);padding-top:8px}.pz-m small{display:block;font-size:10.5px;color:var(--muted);font-weight:600}.pz-m b{font-size:14px;color:var(--navy)}'
+  +'.pz-more{margin:18px auto 0;display:block;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:10px 22px;font:600 13px Montserrat,sans-serif;cursor:pointer}.pz-note{color:var(--muted);font-size:11px;margin-top:14px;text-align:center}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var ST={PAUSED:'Pausado',CAMPAIGN_PAUSED:'Pausado',ADSET_PAUSED:'Pausado',ARCHIVED:'Arquivado',DELETED:'Excluído',DISAPPROVED:'Reprovado'};
+  var nf=function(v){return Number(v||0).toLocaleString('pt-BR');};var MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var fmt=function(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var br=function(s){if(!s)return '—';var p=s.split('-');return p[2]+' '+MN[+p[1]-1]+' '+p[0];};
+  var brs=function(s){if(!s)return '—';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];};
+  var ago=function(s){if(!s)return '';var d=Math.round((new Date()-new Date(s+'T12:00:00'))/864e5);return d<=0?'hoje':d===1?'há 1 dia':'há '+d+' dias';};
+  fetch('historico.json?'+Date.now()).then(function(r){return r.json();}).then(function(d){
+    var L=d.anuncios.filter(function(a){return a.status!=='ACTIVE';}).map(function(a){
+      var dl=(a.daily||[]).filter(function(x){return x.spent>0;});
+      var sp=0,cv=0;(a.daily||[]).forEach(function(x){sp+=x.spent||0;cv+=x.convs||0;});
+      var nm=(a.campanha||a.nome||'');var m=nm.match(/^\s*\[?(\d{2}\/\d{2}\/\d{4})\]?\s*/);
+      return {n:nm.replace(/^\s*\[?\d{2}\/\d{2}\/\d{4}\]?\s*/,''),cr:m?m[1]:'',st:a.status,stl:ST[a.status]||'Desativado',alt:a.atualizado||'',last:dl.length?dl[dl.length-1].iso:'',sp:sp,cv:cv};
+    }).filter(function(a){return a.sp>0;}).sort(function(a,b){return (b.last||b.alt).localeCompare(a.last||a.alt);});
+    var el=document.getElementById('paused-sec');
+    if(!L.length){el.innerHTML='<div class="pz-note">Nenhum anúncio pausado no período.</div>';return;}
+    var tg=0,tc=0;L.forEach(function(a){tg+=a.sp;tc+=a.cv;});
+    var h='<div class="pz-sum"><div class="pz-chip"><small>Anúncios pausados</small><b>'+L.length+'</b></div><div class="pz-chip"><small>Investido neles</small><b>'+fmt(tg)+'</b></div><div class="pz-chip"><small>Conversas geradas</small><b>'+nf(tc)+'</b></div></div><div class="pz-grid">';
+    L.forEach(function(a,i){
+      var cpc=a.cv?fmt(a.sp/a.cv):'—';
+      h+='<div class="pz-card '+(a.st==='ARCHIVED'?'arq':'')+'"'+(i>=9?' data-x="1" style="display:none"':'')+'><div class="pz-top"><div><div class="pz-title">'+a.n+'</div>'+(a.cr?'<div class="pz-sub">Criada em '+a.cr+'</div>':'')+'</div><span class="pz-badge">'+a.stl+'</span></div>'
+      +'<div class="pz-stop"><div><small>Parou de veicular</small><b>'+br(a.last)+'</b></div><div class="r"><small>'+ago(a.last)+'</small><b>alterado '+brs(a.alt)+'</b></div></div>'
+      +'<div class="pz-m"><div><small>Gasto</small><b>'+fmt(a.sp)+'</b></div><div><small>Conversas</small><b>'+nf(a.cv)+'</b></div><div><small>Custo/conv.</small><b>'+cpc+'</b></div></div></div>';
+    });
+    h+='</div>';
+    if(L.length>9)h+='<button class="pz-more" id="pz-more">Ver mais '+(L.length-9)+' anúncios</button>';
+    h+='<div class="pz-note">Parou de veicular = último dia com gasto. Alterado = última mudança de status registrada pela Meta. Atualizado em '+d.gerado_em+' · histórico completo na aba Histórico.</div>';
+    el.innerHTML=h;
+    var b=document.getElementById('pz-more');if(b)b.onclick=function(){el.querySelectorAll('[data-x]').forEach(function(c){c.style.display='';});b.remove();};
+  }).catch(function(){document.getElementById('paused-sec').textContent='Histórico indisponível.';});
+})();
+</script>
+<style id="visual-layer">
+body{background:radial-gradient(1200px 500px at 10% -10%,#dfe9f7 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#e6f4ef 0,transparent 55%),#EEF2F7}
+.topbar{background:linear-gradient(135deg,#0d1b3a,#1B3464 60%,#1B6B5B)}
+.section-title{font-size:15px!important;letter-spacing:.06em;display:flex;align-items:center;gap:10px;margin-top:34px!important}
+.section-title::before{content:"";width:5px;height:22px;border-radius:4px;background:linear-gradient(180deg,var(--gold),#f0c75e)}
+.kpi-card{position:relative;border-radius:18px!important;transition:transform .25s ease,box-shadow .25s ease;overflow:visible;background:linear-gradient(160deg,#fff,#f6f9fd)}
+.kpi-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(27,52,100,.18)}
+.kpi-ico{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(27,52,100,.07)}
+.kpi-val{font-size:30px!important;letter-spacing:-.02em}
+.kpi-help{position:absolute;bottom:12px;right:14px;width:20px;height:20px;border-radius:50%;background:#e8eef7;color:var(--muted);font:700 12px Montserrat,sans-serif;display:grid;place-items:center;cursor:help}
+.kpi-help .tip{position:absolute;bottom:28px;right:-6px;width:230px;background:#112244;color:#fff;font:500 12px/1.45 Montserrat,sans-serif;padding:10px 12px;border-radius:10px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:left}
+.kpi-help:hover .tip,.kpi-help:focus .tip{opacity:1;transform:none}
+.intel-bar{background:none!important;box-shadow:none!important;padding:0!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px!important}
+.intel-item{background:#fff!important;border-radius:16px;padding:16px 18px!important;box-shadow:var(--shadow);border-left:5px solid var(--teal);display:flex!important;align-items:center;gap:14px;border-right:0!important;transition:transform .25s}
+.intel-item:hover{transform:translateY(-3px)}
+.intel-item,.intel-item *{color:var(--navy)!important}
+.intel-item.vl-empty{display:none!important}.intel-item.a1{border-left-color:var(--gold)}.intel-item.a2{border-left-color:#0891b2}.intel-item.a3{border-left-color:#059669}.intel-item.a4{border-left-color:#dc2626}.intel-item{flex-wrap:wrap;gap:4px 12px!important;line-height:1.35}
+.intel-item .ii-icon{font-size:26px;background:#f1f5fa;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none}
+.cards-grid>*{transition:transform .3s ease,box-shadow .3s ease}
+.cards-grid>*:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(27,52,100,.22)}
+.pill{transition:all .2s}.pill:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(27,52,100,.15)}
+.vl-legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px 16px;margin:16px 0 4px;box-shadow:var(--shadow);font:600 12px Montserrat,sans-serif;color:var(--muted)}
+.vl-legend b{color:var(--navy);margin-right:4px}
+.vl-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#f4f7fb;color:var(--navy)}
+.vl-tag i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.vl-guide{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:14px 0}
+.vl-guide summary{cursor:pointer;padding:13px 18px;font:700 13px Montserrat,sans-serif;color:var(--navy);list-style:none;display:flex;align-items:center;gap:8px}
+.vl-guide summary::-webkit-details-marker{display:none}
+.vl-guide summary::after{content:"+";margin-left:auto;font-size:18px;color:var(--gold)}
+.vl-guide[open] summary::after{content:"–"}
+.vl-guide .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:4px 18px 18px;font:500 12.5px/1.5 Montserrat,sans-serif;color:#475569}
+.vl-guide .g div{background:#f6f9fd;border-radius:12px;padding:12px 14px}.vl-guide .g b{display:block;color:var(--navy);margin-bottom:3px}
+.vl-rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.vl-rv.on{opacity:1;transform:none}
+.vl-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.vl-top.on{opacity:1;pointer-events:auto}
+</style>
+<script id="visual-layer-js">
+(function(){
+  var HELP={'TOTAL INVESTIDO':['💰','Soma do dinheiro gasto em anúncios no período escolhido.'],'TOTAL CONVERSAS':['💬','Quantas pessoas clicaram e iniciaram uma conversa no WhatsApp. É o resultado principal das campanhas.'],'CUSTO MÉDIO / CONVERSA':['🎯','Quanto, em média, custou cada conversa iniciada. Quanto menor, melhor. Verde = ótimo.'],'TOTAL VISUALIZAÇÕES':['👁️','Quantas vezes os anúncios apareceram na tela das pessoas.'],'TOTAL CLIQUES':['👆','Quantas vezes as pessoas clicaram nos anúncios. CTR = % de quem viu e clicou.']};
+  function deco(){
+    document.querySelectorAll('.kpi-card').forEach(function(c){
+      if(c.dataset.vl)return;var l=c.querySelector('.kpi-lbl');if(!l)return;var k=l.textContent.trim().toUpperCase();var h=HELP[k];if(!h)return;c.dataset.vl=1;
+      c.insertAdjacentHTML('beforeend','<div class="kpi-ico">'+h[0]+'</div><div class="kpi-help" tabindex="0">?<span class="tip">'+h[1]+'</span></div>');
+    });
+    var n=0;document.querySelectorAll('.intel-item').forEach(function(it){if(!it.querySelector('.ii-icon')){it.classList.add('vl-empty');return;}n++;var t=it.textContent;it.classList.remove('a1','a2','a3','a4');it.classList.add(/Melhor/.test(t)?'a1':/Total conversas/.test(t)?'a2':/investido/.test(t)?'a3':/caro/i.test(t)?'a4':'a2');});
+    var kr=document.querySelector('.kpi-row');
+    if(kr&&!document.getElementById('vl-legend')){
+      kr.insertAdjacentHTML('afterend','<div class="vl-legend" id="vl-legend"><b>Como ler o custo por conversa:</b><span class="vl-tag"><i style="background:#059669"></i>Excelente ≤ R$ 5</span><span class="vl-tag"><i style="background:#0891b2"></i>Bom ≤ R$ 10</span><span class="vl-tag"><i style="background:#d97706"></i>Regular ≤ R$ 20</span><span class="vl-tag"><i style="background:#dc2626"></i>Caro &gt; R$ 20</span></div>'
+      +'<details class="vl-guide" id="vl-guide"><summary>💡 Como usar este dashboard</summary><div class="g"><div><b>🗓️ Filtros</b>Escolha o período e a campanha no topo. Todos os números e cards se ajustam.</div><div><b>🃏 Cards dos anúncios</b>Clique em qualquer anúncio para ver o detalhe dia a dia, gráfico e custo por conversa.</div><div><b>🏆 Destaques</b>Mostram o melhor e o mais caro anúncio do período, de relance.</div><div><b>⏸️ Pausados</b>No fim da página, o histórico de anúncios desligados e quando pararam de veicular.</div></div></details>');
+    }
+    document.querySelectorAll('.cards-grid>*,.comparison-section,.kpi-card,.intel-item,.pz-card').forEach(function(e){if(!e.dataset.rv){e.dataset.rv=1;e.classList.add('vl-rv');io.observe(e);}});
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}});},{threshold:.08});
+  var tb=document.createElement('button');tb.className='vl-top';tb.innerHTML='↑';tb.title='Voltar ao topo';tb.onclick=function(){scrollTo({top:0,behavior:'smooth'});};document.body.appendChild(tb);
+  addEventListener('scroll',function(){tb.classList.toggle('on',scrollY>500);});
+  deco();new MutationObserver(function(){deco();}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="visual-layer-2">
+.comparison-section{display:none!important}
+.vl-hide{display:none!important}
+#paused-sec{background:repeating-linear-gradient(135deg,#e9edf2 0 14px,#e2e7ee 14px 28px);padding:20px;border-radius:20px;border:2px dashed #aab4c3}
+.vl-paused-title{color:#64748b!important}.vl-paused-title::before{background:linear-gradient(180deg,#94a3b8,#b8c2d0)!important}
+.pz-card{position:relative;background:#f3f5f8!important;border-left-color:#94a3b8!important;filter:grayscale(.85);opacity:.9;transition:all .25s}
+.pz-card:hover{filter:grayscale(.4);opacity:1}
+.pz-card::before{content:"⏸ NÃO ATIVO";position:absolute;top:-10px;left:16px;background:#64748b;color:#fff;font:800 10px Montserrat,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:999px}
+.pz-card .pz-title,.pz-card .pz-m b,.pz-card .pz-stop b{color:#475569!important}
+.pz-card .pz-badge{background:#64748b!important;color:#fff!important}
+.pz-chip{background:#f3f5f8!important}.pz-chip b{color:#475569!important}
+#vl-vid{position:absolute;inset:0;background:#000;z-index:6;display:flex;align-items:center;justify-content:center}
+#vl-vid iframe{width:100%;height:100%;border:0}
+.vl-vtoggle{position:absolute;top:12px;left:12px;z-index:8;background:rgba(17,34,68,.85);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font:700 11px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.vl-vtoggle:hover{background:var(--teal)}
+</style>
+<script id="visual-layer-2-js">
+(function(){
+  var VID={};
+  fetch('videos.json?'+Date.now()).then(function(r){return r.json();}).then(function(j){VID=j;}).catch(function(){});
+  function col(){return document.getElementById('m-img-col');}
+  function clearVid(){var o=document.getElementById('vl-vid');if(o)o.remove();var b=document.getElementById('vl-vtoggle');if(b)b.remove();}
+  function play(id){
+    var v=VID[id];var c=col();if(!c||!v||!(v.video_id||v.ig))return;
+    var old=document.getElementById('vl-vid');if(old)old.remove();
+    var w=document.createElement('div');w.id='vl-vid';
+    var u=v.video_id?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/watch/?v='+v.video_id)+'&show_text=false&autoplay=true':v.ig.split('?')[0].replace(/\/?$/,'/')+'embed';
+    w.innerHTML='<iframe src="'+u+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>';
+    c.appendChild(w);
+    var b=document.getElementById('vl-vtoggle');if(b)b.textContent='🖼️ Ver imagem';
+  }
+  function stop(){var o=document.getElementById('vl-vid');if(o)o.remove();var b=document.getElementById('vl-vtoggle');if(b)b.textContent='▶ Assistir vídeo';}
+  function show(id){
+    clearVid();var v=VID[id];var c=col();if(!c||!v||!(v.video_id||v.ig))return;
+    c.style.position='relative';
+    var b=document.createElement('button');b.id='vl-vtoggle';b.className='vl-vtoggle';b.textContent='🖼️ Ver imagem';
+    b.onclick=function(e){e.stopPropagation();document.getElementById('vl-vid')?stop():play(id);};
+    c.appendChild(b);play(id);
+  }
+  var _o=window.openModal;window.openModal=function(id){_o.apply(this,arguments);try{show(id);}catch(e){}};
+  var _c=window.closeModal;window.closeModal=function(){clearVid();return _c.apply(this,arguments);};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')clearVid();});
+  function tidy(){document.querySelectorAll('.section-title').forEach(function(s){var x=s.textContent;if(/Comparativo/.test(x))s.classList.add('vl-hide');if(/pausados/i.test(x))s.classList.add('vl-paused-title');});}
+  tidy();new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="visual-layer-3">
+.pz-grid>*,.pz-card,.pz-top>div{min-width:0}
+.pz-title{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+#paused-sec{background:repeating-linear-gradient(135deg,#fdeeee 0 14px,#fbe4e4 14px 28px)!important;border:2px dashed #f87171!important}
+.vl-paused-title{color:#b91c1c!important}.vl-paused-title::before{background:linear-gradient(180deg,#dc2626,#f87171)!important}
+.pz-card{background:#fff6f6!important;border:1px solid #fecaca;border-left:5px solid #dc2626!important;filter:none!important;opacity:1!important}
+.pz-card:hover{box-shadow:0 14px 28px rgba(220,38,38,.18)}
+.pz-card::before{background:#dc2626!important}
+.pz-card .pz-title{color:#991b1b!important}
+.pz-card .pz-m b,.pz-card .pz-stop b{color:#7f1d1d!important}
+.pz-card .pz-badge{background:#dc2626!important;color:#fff!important}
+.pz-card .pz-stop{background:#fdecec!important}
+.pz-chip{background:#fff6f6!important;border-color:#fecaca!important}.pz-chip b{color:#b91c1c!important}
+.pz-note{color:#9b4a4a!important}
+.pz-more{background:#dc2626!important}
+</style>
+</body>
+</html>
