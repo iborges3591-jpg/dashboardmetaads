@@ -155,3 +155,13 @@ body.pro table{border-collapse:separate !important;border-spacing:0}
 body.pro th{font-size:11px !important;font-weight:700 !important;letter-spacing:.06em;text-transform:uppercase;color:var(--p-mut) !important;background:#f8f9fc !important}
 body.pro td{font-variant-numeric:tabular-nums}
 body.pro tr:hover td{background:#f6f9fc}
+
+/* ---- ajustes finais ---- */
+body.pro .topbar{position:relative !important;top:auto !important}
+body.pro .cards-grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr)) !important}
+body.pro .cards-grid > div:not(.ad-card){grid-column:1/-1}
+body.pro .filter-group{flex-wrap:nowrap !important;align-items:center}
+body.pro .filters-bar{flex-wrap:wrap}
+body.pro #paused-sec{background:#fdf7f6 !important;background-image:none !important;border:1px solid #f0d7d5 !important;border-radius:18px !important;box-shadow:none !important}
+body.pro #paused-sec::before,body.pro #paused-sec::after{display:none !important}
+body.pro #paused-sec > div:first-child{background-image:none !important}
