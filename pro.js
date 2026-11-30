@@ -19,7 +19,7 @@
       return localStorage.getItem(KEY)||'pro';
     }catch(e){return 'pro';}
   }
-  function setTheme(t){try{localStorage.setItem(KEY,t);}catch(e){} apply(t);}
+  function setTheme(t){try{localStorage.setItem(KEY,t);}catch(e){} apply(t); location.reload();}
   var sw,dk;
   function apply(t){
     document.body.classList.toggle('pro',t==='pro');
@@ -66,13 +66,15 @@
       }catch(e){}
     });
   }
-  var EMO=/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}️‍]/gu;
+  var EMO=/[\u{1F000}-\u{1FFFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu;
+  var EMO_SEL='.section-title,.vl-guide,.topbar a,.topbar button,.pro-nav a,.ad-card,.kpi-card,.pz-card,#paused-sec,.pro-rank,#modal-overlay,.vl-legend';
   function stripEmoji(root){
-    root.querySelectorAll('.section-title,.vl-guide summary,.topbar a,.topbar button,.pro-nav a').forEach(function(el){
+    if(!document.body.classList.contains('pro'))return;
+    (root||document).querySelectorAll(EMO_SEL).forEach(function(el){
       var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
       while((n=w.nextNode())){
-        if(EMO.test(n.nodeValue)){EMO.lastIndex=0;n.nodeValue=n.nodeValue.replace(EMO,'').replace(/^\s+/,'');}
         EMO.lastIndex=0;
+        if(EMO.test(n.nodeValue)){EMO.lastIndex=0;n.nodeValue=n.nodeValue.replace(EMO,'').replace(/^\s+/,'');}
       }
     });
   }
@@ -215,7 +217,7 @@
         build(); apply(getTheme());
       });
     }else{build(); apply(getTheme());}
-    setInterval(function(){restyleCharts(false);},1500);
+    setInterval(function(){restyleCharts(false);stripEmoji(document);},1200);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
