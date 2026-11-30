@@ -202,3 +202,13 @@ html.pro-dark body{background:#f2f3f6}
   body.pro .wrap table{display:block;overflow-x:auto;white-space:nowrap}
   .pro-switch{bottom:76px}
 }
+
+/* ---- correções de largura no celular ---- */
+body.pro .pro-rank{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.pro .pro-rank .col{min-width:0;overflow:hidden}
+body.pro .pro-rank .row{min-width:0}
+@media(max-width:900px){
+  body.pro .pro-rank{grid-template-columns:minmax(0,1fr)}
+  html,body.pro{overflow-x:hidden}
+  body.pro .kpi-sub{padding-right:26px}
+}
