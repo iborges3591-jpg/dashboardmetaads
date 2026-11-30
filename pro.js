@@ -31,7 +31,7 @@
   function findTitle(re){return $$('.section-title').filter(function(e){return re.test(e.textContent);})[0];}
 
   function build(){
-    var wrap=$('.wrapper'); if(!wrap)return;
+    var wrap=$('.wrapper')||$('.wrap'); if(!wrap)return;
     var isHist=!$('#cards-grid');
 
     /* subtítulo desatualizado */
@@ -40,7 +40,7 @@
     });
 
     /* logo do escritório no cabeçalho */
-    var tbar=$('.topbar');
+    var tbar=$('.topbar')||$('.top');
     if(tbar && !$('.pro-logo',tbar)){
       var first=[].slice.call(tbar.children).filter(function(k){return /ARRAES/i.test(k.textContent)&&!/Dashboard/i.test(k.textContent.slice(0,40).replace(/ARRAES.*ADVOCACIA/i,''));})[0];
       var lg=$$('*',tbar).filter(function(e){return !e.children.length&&/^ARRAES/i.test(e.textContent.trim());})[0];
@@ -65,7 +65,7 @@
       if(tR)tR.id='p-resumo'; if(tA)tA.id='p-ativos'; if(tP)tP.id='p-pausados';
       nav.innerHTML='<a href="#p-resumo">Resumo</a><a href="#p-desemp">Desempenho</a><a href="#p-ativos">Anúncios ativos</a><a href="#p-pausados">Pausados</a><a href="historico.html">Histórico completo</a><span class="sp"></span><button type="button" id="pro-present">Modo apresentação</button><button type="button" id="pro-print">Exportar PDF</button>';
     }
-    var tb=$('.topbar'); tb.parentNode.insertBefore(nav,tb.nextSibling);
+    var tb=$('.topbar')||$('.top'); tb.parentNode.insertBefore(nav,tb.nextSibling);
     nav.addEventListener('click',function(e){
       var a=e.target.closest('a[href^="#"]'); if(!a)return;
       e.preventDefault(); var t=$(a.getAttribute('href')); if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});

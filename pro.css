@@ -140,3 +140,18 @@ body.pro.present .kpi-val{font-size:38px !important}
   .ad-card,.pz-card,.kpi-card,.pro-rank .col{break-inside:avoid;box-shadow:none !important}
   .topbar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ---- página Histórico ---- */
+body.pro .top{background:#fff !important;color:var(--p-navy) !important;border-bottom:3px solid var(--p-teal);box-shadow:0 4px 18px rgba(29,61,120,.08) !important;display:flex;align-items:center;gap:18px}
+body.pro .top h1{color:var(--p-navy) !important;font-size:17px !important;font-weight:700 !important;margin:0;flex:1}
+body.pro .top .pro-logo{height:44px;width:auto}
+body.pro .top a{background:var(--p-navy) !important;color:#fff !important;border-radius:8px !important;font-weight:600;padding:8px 14px;text-decoration:none}
+body.pro .wrap{max-width:1240px !important}
+body.pro .sum .k{background:#fff !important;border:1px solid var(--p-line) !important;border-radius:14px !important;box-shadow:none !important}
+body.pro .sum .k small{font-size:11px !important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-mut) !important}
+body.pro .sum .k b{font-weight:800 !important;color:var(--p-navy) !important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+body.pro .pills .pill.on{background:var(--p-navy) !important;color:#fff !important;border-color:var(--p-navy) !important}
+body.pro table{border-collapse:separate !important;border-spacing:0}
+body.pro th{font-size:11px !important;font-weight:700 !important;letter-spacing:.06em;text-transform:uppercase;color:var(--p-mut) !important;background:#f8f9fc !important}
+body.pro td{font-variant-numeric:tabular-nums}
+body.pro tr:hover td{background:#f6f9fc}
