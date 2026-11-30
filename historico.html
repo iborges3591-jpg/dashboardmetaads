@@ -87,7 +87,7 @@ fetch('historico.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;
   document.getElementById('foot').textContent='Período desde '+d.desde.split('-').reverse().join('/')+' · gerado em '+d.gerado_em+' · clique numa campanha para ver o detalhe diário.';
   pills();render()}).catch(e=>document.getElementById('out').textContent='Erro ao carregar historico.json');
 </script>
-<link rel="stylesheet" href="pro.css">
-<script src="pro.js" defer></script>
+<link rel="stylesheet" href="pro.css?v=3">
+<script src="pro.js?v=3" defer></script>
 </body>
 </html>
