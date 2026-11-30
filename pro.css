@@ -1,5 +1,7 @@
 /* ===== DESIGN PROFISSIONAL (v2) — ativado por body.pro | para voltar ao clássico: botão "Design" no topo ===== */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@font-face{font-family:'SF Pro Display';font-weight:700;font-style:normal;font-display:swap;src:url('SFProDisplay-Bold.woff2') format('woff2')}
+@font-face{font-family:'SF Pro Display';font-weight:800;font-style:normal;font-display:swap;src:url('SFProDisplay-Bold.woff2') format('woff2')}
 
 body.pro{
   --p-navy:#1d3d78; --p-navy2:#0470a8; --p-teal:#1b8a9c; --p-ink:#1c2740; --p-mut:#6b7a90; --p-line:#e6e9ef;
@@ -212,3 +214,6 @@ body.pro .pro-rank .row{min-width:0}
   html,body.pro{overflow-x:hidden}
   body.pro .kpi-sub{padding-right:26px}
 }
+
+/* ---- SF Pro Display Bold em títulos, números e destaques ---- */
+body.pro .kpi-val,body.pro .section-title,body.pro .ad-headline-text,body.pro .ad-cat,body.pro .topbar-info,body.pro .topbar-info *,body.pro .pro-rank h4,body.pro .pro-rank .vl,body.pro .sr-val,body.pro .metric-box b,body.pro .cost-box,body.pro .pz-card b,body.pro #paused-sec .pz-chip b,body.pro .card-open-btn,body.pro .pro-nav a,body.pro .pill,body.pro .sum .k b,body.pro .top h1{font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif !important;font-weight:700 !important}
