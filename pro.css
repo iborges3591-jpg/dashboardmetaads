@@ -175,7 +175,9 @@ body.pro .topbar{gap:18px}
 
 /* ---- modo escuro (tela preta) ---- */
 html.pro-dark{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.95);background:#fff}
-html.pro-dark img,html.pro-dark video,html.pro-dark iframe,html.pro-dark canvas,html.pro-dark .ad-img-wrap,html.pro-dark .ad-placeholder,html.pro-dark .pro-logo{filter:invert(1) hue-rotate(180deg)}
+html.pro-dark img,html.pro-dark video,html.pro-dark iframe,html.pro-dark canvas,html.pro-dark .pro-logo{filter:invert(1) hue-rotate(180deg)}
+html.pro-dark .ad-img-wrap,html.pro-dark .ad-img-wrap *{background-image:none}
+html.pro-dark .ad-img-wrap img,html.pro-dark #m-img-col img{filter:invert(1) hue-rotate(180deg) !important}
 html.pro-dark .pro-logo{background:#fff;border-radius:10px;padding:4px 8px}
 html.pro-dark body{background:#f2f3f6}
 
