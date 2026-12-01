@@ -114,11 +114,11 @@
     /* navegação fixa */
     var nav=document.createElement('div'); nav.className='pro-nav';
     if(isHist){
-      nav.innerHTML='<a href="index.html">← Dashboard</a><span class="sp"></span><button type="button" id="pro-dark">Modo escuro</button><button type="button" id="pro-print">Exportar PDF</button>';
+      nav.innerHTML='<a href="index.html">← Dashboard</a><a href="historico.html">Histórico</a><a href="relatorio.html">Investimento por período</a><span class="sp"></span><button type="button" id="pro-dark">Modo escuro</button><button type="button" id="pro-print">Exportar PDF</button>';
     }else{
       var tR=findTitle(/RESUMO/i),tA=findTitle(/ATIVOS/i),tP=$('.vl-paused-title');
       if(tR)tR.id='p-resumo'; if(tA)tA.id='p-ativos'; if(tP)tP.id='p-pausados';
-      nav.innerHTML='<a href="#p-resumo">Resumo</a><a href="#p-desemp">Desempenho</a><a href="#p-ativos">Anúncios ativos</a><a href="#p-pausados">Pausados</a><a href="historico.html">Histórico completo</a><span class="sp"></span><button type="button" id="pro-dark">Modo escuro</button><button type="button" id="pro-present">Modo apresentação</button><button type="button" id="pro-print">Exportar PDF</button>';
+      nav.innerHTML='<a href="#p-resumo">Resumo</a><a href="#p-desemp">Desempenho</a><a href="#p-ativos">Anúncios ativos</a><a href="#p-pausados">Pausados</a><a href="historico.html">Histórico completo</a><a href="relatorio.html">Investimento por período</a><span class="sp"></span><button type="button" id="pro-dark">Modo escuro</button><button type="button" id="pro-present">Modo apresentação</button><button type="button" id="pro-print">Exportar PDF</button>';
     }
     var tb=$('.topbar')||$('.top'); tb.parentNode.insertBefore(nav,tb.nextSibling);
     nav.addEventListener('click',function(e){

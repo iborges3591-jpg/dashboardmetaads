@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investimento por período · Meta Ads · Arraes & Centeno</title>
+<style>
+:root{--navy:#1B3464;--teal:#1b8a9c;--red:#c9514c;--ink:#1c2740;--mut:#6b7a90;--line:#e6e9ef;--bg:#f5f6f9;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',system-ui,sans-serif;font-size:14px}
+.top{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.top h1{margin:0;font-size:17px;font-weight:700;flex:1}
+.top a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 24px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card h2{margin:0 0 14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}
+.ctl:last-child{margin-bottom:0}
+.ctl .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);min-width:76px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 13px;font:600 13px inherit;font-family:inherit;cursor:pointer;transition:.12s}
+.chip:hover{border-color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=date],input[type=search]{font:500 13px inherit;font-family:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink)}
+input[type=search]{min-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.kpi b{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+.split{display:flex;gap:18px;flex-wrap:wrap;margin:-4px 0 16px;font-size:13px}
+.split div{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);background:#f8f9fc;cursor:default;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:10px;border-bottom:1px solid #f0f2f6;text-align:right;vertical-align:middle}
+tr.tot td{font-weight:800;border-top:2px solid var(--line);background:#fafbfd}
+th.s{cursor:pointer}
+th.s:hover{color:var(--navy)}
+.nm small{display:block;color:var(--mut);font-size:11.5px;font-weight:500}
+.st{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+.st.a{background:#e3f5ee;color:#16795a}
+.st.i{background:#fbe9e8;color:#a53a36}
+.bar{height:8px;border-radius:4px;background:#eef1f6;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.up{color:#a53a36}.down{color:#16795a}
+.chart{width:100%;height:230px;display:block}
+.note{font-size:12px;color:var(--mut);line-height:1.5}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.print-head{display:none}
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrap{padding:14px 12px 50px}
+  .ctl .lbl{min-width:100%}
+  input[type=search]{min-width:0;width:100%}
+  .tw{overflow-x:auto}
+  table{min-width:620px}
+}
+@media print{
+  @page{size:A4 landscape;margin:11mm}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.pro-nav,.pro-switch,.vl-top,.noprint,.card.controls{display:none !important}
+  .print-head{display:flex !important;align-items:center;justify-content:space-between;border-bottom:3px solid #1b8a9c;padding-bottom:10px;margin-bottom:14px}
+  .print-head img{height:46px}
+  .print-head .t{font-size:18px;font-weight:800;color:#1B3464}
+  .print-head .s{font-size:12px;color:#555;text-align:right}
+  .wrap{max-width:none;padding:0}
+  .card,.kpi{break-inside:avoid;box-shadow:none}
+  tr{break-inside:avoid}
+  .tw{overflow:visible}
+  table{min-width:0}
+  html.pro-dark{filter:none !important}
+}
+</style>
+</head>
+<body>
+<div class="top"><h1>Investimento por período · Meta Ads</h1><a href="historico.html">← Histórico</a></div>
+<div class="wrap">
+  <div class="print-head"><div><div class="t">Investimento por período — Meta Ads</div><div class="s" style="text-align:left" id="ph-sub"></div></div><div class="s"><img src="logo.png" alt="Arraes & Centeno Advocacia"><div id="ph-date"></div></div></div>
+
+  <div class="card controls">
+    <h2>Filtros</h2>
+    <div class="ctl"><span class="lbl">Período</span><span id="quick"></span></div>
+    <div class="ctl"><span class="lbl">Mês</span><span id="months"></span></div>
+    <div class="ctl"><span class="lbl">Intervalo</span><input type="date" id="dfrom"> <span>até</span> <input type="date" id="dto"></div>
+    <div class="ctl"><span class="lbl">Situação</span>
+      <button class="chip on" data-s="all">Todos</button><button class="chip" data-s="a">Ativos</button><button class="chip" data-s="i">Inativos (pausados / desativados)</button></div>
+    <div class="ctl"><span class="lbl">Buscar</span><input type="search" id="q" placeholder="Cidade, campanha ou número do anúncio…"></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+  <div class="split" id="split"></div>
+
+  <div class="card">
+    <h2>Investimento mês a mês</h2>
+    <div id="chartbox"></div>
+    <div class="tw" style="margin-top:10px"><table id="tmonth"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Anúncios no período <span id="cnt" style="text-transform:none;letter-spacing:0;font-weight:500"></span></h2>
+    <div class="tw"><table id="tads"></table></div>
+  </div>
+
+  <p class="note" id="note"></p>
+  <div class="noprint" style="margin-top:10px"><button class="chip on" id="btnpdf">Gerar PDF deste relatório</button></div>
+</div>
+
+<script>
+(function(){
+  var MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  var MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  var D=null, S={from:'',to:'',st:'all',q:'',sort:'spent',dir:-1};
+  function $(s){return document.querySelector(s);}
+  function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+  function n0(v){return Math.round(v).toLocaleString('pt-BR');}
+  function mlabel(ym){var p=ym.split('-');return MES[+p[1]-1]+'/'+p[0];}
+  function mlong(ym){var p=ym.split('-');return MESL[+p[1]-1]+' de '+p[0];}
+  function brdate(iso){var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function isAct(a){return a.status==='ACTIVE';}
+  function statusLabel(a){return {ACTIVE:'Ativo',PAUSED:'Pausado',CAMPAIGN_PAUSED:'Campanha pausada',ARCHIVED:'Arquivado',ADSET_PAUSED:'Conjunto pausado',DELETED:'Excluído'}[a.status]||a.status;}
+
+  fetch('historico.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){D=j;init();});
+
+  function allMonths(){
+    var m={}; D.anuncios.forEach(function(a){(a.daily||[]).forEach(function(d){m[d.iso.slice(0,7)]=1;});});
+    return Object.keys(m).sort();
+  }
+  function init(){
+    var ms=allMonths(); var all=[]; D.anuncios.forEach(function(a){(a.daily||[]).forEach(function(d){all.push(d.iso);});}); all.sort();
+    S.min=all[0]; S.max=all[all.length-1]; S.from=S.min; S.to=S.max;
+    var q=$('#quick'); var now=new Date(); var cur=iso(now).slice(0,7);
+    var quick=[['Tudo',S.min,S.max],['Este mês',cur+'-01',S.max],['Mês passado',null,null],['Últimos 3 meses',null,null]];
+    var pm=new Date(now.getFullYear(),now.getMonth()-1,1); quick[2][1]=iso(pm); quick[2][2]=iso(new Date(now.getFullYear(),now.getMonth(),0));
+    quick[3][1]=iso(new Date(now.getFullYear(),now.getMonth()-2,1)); quick[3][2]=S.max;
+    q.innerHTML=quick.map(function(x,i){return '<button class="chip'+(i===0?' on':'')+'" data-q="'+i+'">'+x[0]+'</button>';}).join(' ');
+    q.onclick=function(e){var b=e.target.closest('button'); if(!b)return; var x=quick[+b.dataset.q]; setRange(x[1],x[2],b);};
+    $('#months').innerHTML=ms.map(function(m){return '<button class="chip" data-m="'+m+'">'+mlabel(m)+'</button>';}).join(' ');
+    $('#months').onclick=function(e){var b=e.target.closest('button'); if(!b)return; var m=b.dataset.m; var y=+m.slice(0,4),mo=+m.slice(5,7); var last=new Date(y,mo,0).getDate(); setRange(m+'-01',m+'-'+('0'+last).slice(-2),b);};
+    $('#dfrom').value=S.min; $('#dto').value=S.max; $('#dfrom').min=$('#dto').min=S.min; $('#dfrom').max=$('#dto').max=S.max;
+    $('#dfrom').onchange=function(){S.from=this.value||S.min; clearOn(); render();};
+    $('#dto').onchange=function(){S.to=this.value||S.max; clearOn(); render();};
+    document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){S.st=b.dataset.s; document.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('on',x===b);}); render();};});
+    $('#q').oninput=function(){S.q=this.value.toLowerCase().trim(); render();};
+    $('#btnpdf').onclick=function(){window.print();};
+    render();
+  }
+  function clearOn(){document.querySelectorAll('#quick .chip,#months .chip').forEach(function(x){x.classList.remove('on');});}
+  function setRange(f,t,btn){
+    S.from=f; S.to=t; $('#dfrom').value=f; $('#dto').value=t; clearOn(); if(btn)btn.classList.add('on'); render();
+  }
+  function match(a){
+    if(S.st==='a'&&!isAct(a))return false;
+    if(S.st==='i'&&isAct(a))return false;
+    if(S.q){var t=((a.campanha||'')+' '+(a.conjunto||'')+' '+(a.nome||'')+' '+a.id).toLowerCase(); if(t.indexOf(S.q)<0)return false;}
+    return true;
+  }
+  function compute(){
+    var months={},rows=[],tot={s:0,c:0,v:0,k:0,sa:0,si:0};
+    D.anuncios.forEach(function(a){
+      if(!match(a))return; var r={a:a,s:0,c:0,v:0,k:0};
+      (a.daily||[]).forEach(function(d){
+        if(d.iso<S.from||d.iso>S.to)return;
+        r.s+=d.spent; r.c+=d.convs; r.v+=d.views; r.k+=d.clicks;
+        var m=d.iso.slice(0,7); var o=months[m]||(months[m]={a:0,i:0,c:0,v:0,k:0});
+        if(isAct(a))o.a+=d.spent; else o.i+=d.spent; o.c+=d.convs; o.v+=d.views; o.k+=d.clicks;
+      });
+      if(r.s>0||r.c>0){rows.push(r); tot.s+=r.s; tot.c+=r.c; tot.v+=r.v; tot.k+=r.k; if(isAct(a))tot.sa+=r.s; else tot.si+=r.s;}
+    });
+    return {months:months,rows:rows,tot:tot};
+  }
+  function render(){
+    var R=compute(), T=R.tot, cpc=T.c?T.s/T.c:0;
+    $('#kpis').innerHTML=
+      '<div class="kpi"><small>Total investido</small><b>'+brl(T.s)+'</b><span>'+R.rows.length+' anúncio'+(R.rows.length===1?'':'s')+' com gasto</span></div>'+
+      '<div class="kpi"><small>Conversas</small><b>'+n0(T.c)+'</b><span>iniciadas no período</span></div>'+
+      '<div class="kpi"><small>Custo / conversa</small><b>'+(T.c?brl(cpc):'—')+'</b><span>média do período</span></div>'+
+      '<div class="kpi"><small>Visualizações</small><b>'+n0(T.v)+'</b><span>&nbsp;</span></div>'+
+      '<div class="kpi"><small>Cliques</small><b>'+n0(T.k)+'</b><span>&nbsp;</span></div>';
+    $('#split').innerHTML='<div><i class="dot" style="background:#1b8a9c"></i>Anúncios ativos: <b>'+brl(T.sa)+'</b> ('+(T.s?Math.round(T.sa/T.s*100):0)+'%)</div><div><i class="dot" style="background:#c9514c"></i>Anúncios inativos: <b>'+brl(T.si)+'</b> ('+(T.s?Math.round(T.si/T.s*100):0)+'%)</div>';
+    // meses
+    var ks=Object.keys(R.months).sort(), mx=0; ks.forEach(function(k){var o=R.months[k]; mx=Math.max(mx,o.a+o.i);});
+    if(!ks.length){$('#chartbox').innerHTML='<div class="empty">Sem gastos no período selecionado.</div>'; $('#tmonth').innerHTML='';}
+    else{
+      var W=900,H=230,pb=34,pt=22,bw=Math.min(70,(W-40)/ks.length*0.6),gap=(W-40)/ks.length;
+      var svg='<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">';
+      ks.forEach(function(k,i){
+        var o=R.months[k],x=20+gap*i+(gap-bw)/2,ha=mx?(o.a/mx)*(H-pb-pt):0,hi=mx?(o.i/mx)*(H-pb-pt):0,yb=H-pb;
+        svg+='<rect x="'+x+'" y="'+(yb-hi)+'" width="'+bw+'" height="'+hi+'" rx="4" fill="#c9514c"/>';
+        svg+='<rect x="'+x+'" y="'+(yb-hi-ha)+'" width="'+bw+'" height="'+ha+'" rx="4" fill="#1b8a9c"/>';
+        svg+='<text x="'+(x+bw/2)+'" y="'+(yb-hi-ha-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1B3464">'+brl(o.a+o.i).replace('R$ ','R$')+'</text>';
+        svg+='<text x="'+(x+bw/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="#6b7a90">'+mlabel(k)+'</text>';
+      });
+      svg+='</svg>';
+      $('#chartbox').innerHTML=svg;
+      var prev=null,rows='';
+      ks.forEach(function(k){
+        var o=R.months[k],t=o.a+o.i,cp=o.c?t/o.c:0,v='';
+        if(prev!==null&&prev>0){var d=(t-prev)/prev*100; v='<span class="'+(d>0?'up':'down')+'">'+(d>0?'▲ ':'▼ ')+Math.abs(d).toFixed(0)+'%</span>';} else v='—';
+        rows+='<tr><td><b>'+mlong(k)+'</b></td><td>'+brl(o.a)+'</td><td>'+brl(o.i)+'</td><td><b>'+brl(t)+'</b></td><td>'+n0(o.c)+'</td><td>'+(o.c?brl(cp):'—')+'</td><td>'+v+'</td></tr>';
+        prev=t;
+      });
+      rows+='<tr class="tot"><td>Total do período</td><td>'+brl(T.sa)+'</td><td>'+brl(T.si)+'</td><td>'+brl(T.s)+'</td><td>'+n0(T.c)+'</td><td>'+(T.c?brl(cpc):'—')+'</td><td></td></tr>';
+      $('#tmonth').innerHTML='<tr><th>Mês</th><th><i class="dot" style="background:#1b8a9c"></i> Ativos</th><th><i class="dot" style="background:#c9514c"></i> Inativos</th><th>Total</th><th>Conversas</th><th>Custo/conv.</th><th>vs. mês anterior</th></tr>'+rows;
+    }
+    // anúncios
+    var key=S.sort, dir=S.dir;
+    R.rows.sort(function(a,b){
+      var va,vb; if(key==='name'){va=(a.a.campanha||'').toLowerCase();vb=(b.a.campanha||'').toLowerCase();return va<vb?-dir:va>vb?dir:0;}
+      if(key==='cpc'){va=a.c?a.s/a.c:1e9;vb=b.c?b.s/b.c:1e9;} else {va=a[key];vb=b[key];}
+      return (va-vb)*dir;
+    });
+    $('#cnt').textContent='('+R.rows.length+')';
+    var body=R.rows.map(function(r){
+      var a=r.a,c=r.c?r.s/r.c:0,pct=T.s?r.s/T.s*100:0;
+      return '<tr><td class="nm">'+esc(a.campanha||a.nome)+'<small>ID …'+a.id.slice(-6)+(a.criado?' · criado em '+brdate(a.criado):'')+'</small></td><td style="text-align:left"><span class="st '+(isAct(a)?'a':'i')+'">'+statusLabel(a)+'</span></td><td><b>'+brl(r.s)+'</b></td><td>'+n0(r.c)+'</td><td>'+(r.c?brl(c):'—')+'</td><td style="min-width:120px"><div class="bar"><i style="width:'+Math.min(100,pct*2.5)+'%"></i></div><small style="color:#6b7a90">'+pct.toFixed(1).replace('.',',')+'%</small></td></tr>';
+    }).join('');
+    function th(k,l,left){return '<th class="s" data-k="'+k+'"'+(left?' style="text-align:left"':'')+'>'+l+(S.sort===k?(S.dir<0?' ↓':' ↑'):'')+'</th>';}
+    $('#tads').innerHTML='<tr>'+th('name','Anúncio / campanha',true)+'<th style="text-align:left">Situação</th>'+th('s','Investido')+th('c','Conversas')+th('cpc','Custo/conv.')+'<th>% do total</th></tr>'+(body||'<tr><td colspan="6" class="empty">Nenhum anúncio com gasto neste filtro.</td></tr>');
+    document.querySelectorAll('#tads th.s').forEach(function(h){h.onclick=function(){var k=h.dataset.k; if(S.sort===k)S.dir*=-1; else{S.sort=k;S.dir=(k==='name'||k==='cpc')?1:-1;} render();};});
+    var stTxt={all:'Todos os anúncios',a:'Somente anúncios ativos',i:'Somente anúncios inativos'}[S.st];
+    $('#ph-sub').textContent='Período: '+brdate(S.from)+' a '+brdate(S.to)+' · '+stTxt+(S.q?' · busca "'+S.q+'"':'');
+    $('#ph-date').textContent='Gerado em '+new Date().toLocaleDateString('pt-BR')+' · dados Meta Ads de '+D.gerado_em;
+    $('#note').innerHTML='Fonte: Meta Ads (dados diários por anúncio desde '+brdate(D.desde)+'), atualizado em '+esc(D.gerado_em)+'. "Ativos" e "inativos" seguem a situação atual de cada anúncio: um anúncio hoje pausado conta como inativo em todos os meses em que gastou.';
+  }
+})();
+</script>
+<link rel="stylesheet" href="pro.css?v=3">
+<script src="pro.js?v=3" defer></script>
+</body>
+</html>
