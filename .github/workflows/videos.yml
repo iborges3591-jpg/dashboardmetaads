@@ -2,7 +2,7 @@ name: Buscar Videos Meta Ads
 
 on:
   schedule:
-    - cron: "43 6 * * *"
+    - cron: "43 6,14 * * *"
   workflow_dispatch:
 
 jobs:
