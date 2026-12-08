@@ -280,6 +280,7 @@ def main():
                 "costPerConv": cpc,
                 "spent":       spent,
                 "budget":      budget,
+                "iso":         row["date_start"],
             })
 
         raw[ad_key] = daily
@@ -322,6 +323,8 @@ def main():
     for key, min_md in CAMPAIGN_START_DATES.items():
         if key in result:
             result[key] = [d for d in result[key] if after_start(d["date"], min_md)]
+
+    result["ids"] = dict(ADS_MAP)
 
     with open(data_file, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
