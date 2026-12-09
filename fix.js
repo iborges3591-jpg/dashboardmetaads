@@ -158,6 +158,18 @@
     });
   }
 
+  // Ativos = anúncios com status ACTIVE na Meta (historico.json), não só a lista fixa do index.html
+  function syncActive() {
+    var ids = FX.data && FX.data.ids;
+    if (!ids || !FX.hist) return;
+    var st = {};
+    FX.hist.anuncios.forEach(function (a) { st[a.id] = a.status; });
+    ACTIVE = ACTIVE.filter(function (k) { return !ids[k] || !st[ids[k]] || st[ids[k]] === 'ACTIVE'; });
+    var keep = ADS.filter(function (a) { return ACTIVE.indexOf(a.id) >= 0; });
+    ADS.length = 0;
+    keep.forEach(function (a) { ADS.push(a); });
+  }
+
   renderAll = function () {
     renderKPIs();
     renderIntel();
@@ -173,6 +185,7 @@
   ]).then(function (res) {
     FX.hist = res[0];
     if (!FX.data && res[1]) initDatePicker(res[1]);
+    syncActive();
     renderAll();
   }).catch(function () {
     var el = document.getElementById('paused-fx');
