@@ -67,6 +67,39 @@
     if (/CLT|ACIDENT|SEQUELA|FRIGOR|LIDERHUB|INSS/.test(n)) return 'aux';
     return null;
   }
+  // Liga cada anúncio da Meta ao card do painel (para mostrar a frase #NN dos pausados)
+  var SIG = null;
+  function keyBySig(a) {
+    if (!FX.data) return null;
+    if (!SIG) {
+      SIG = {};
+      Object.keys(FX.data).forEach(function (k) {
+        var v = FX.data[k]; if (!Array.isArray(v) || !v.length) return;
+        var t = 0; v.forEach(function (x) { t += x.spent || 0; });
+        SIG[v[0].date + '|' + t.toFixed(2)] = k;
+      });
+    }
+    var dl = a.daily || []; if (!dl.length) return null;
+    var t = 0; dl.forEach(function (x) { t += x.spent || 0; });
+    return SIG[dl[0].date + '|' + t.toFixed(2)] || null;
+  }
+  function cardFor(key) {
+    if (!key) return null;
+    var L = window.ALL_ADS || ADS;
+    for (var i = 0; i < L.length; i++) if (L[i].id === key) {
+      var c = L[i], n = (typeof NUM_LH !== 'undefined') ? NUM_LH[key] : null;
+      if (n && c.reception) { c.num = 'Anúncio ' + n; c.reception = c.reception.replace(/^#[0-9.]+/, n); }
+      return c;
+    }
+    return null;
+  }
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.fx-tag{display:inline-block;background:#1B3464;color:#fff;font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:middle}'
+      + '.fx-frase{font-size:11.5px;color:#475569;background:#f1f5f9;border-radius:8px;padding:6px 9px;margin-top:6px;line-height:1.35}';
+    document.head.appendChild(st);
+  })();
+
   function others() {
     if (!FX.hist) return [];
     var ids = (FX.data && FX.data.ids) || null, inv = {}, activeMeta = {};
@@ -78,11 +111,15 @@
       return ids ? !activeMeta[a.id] : a.status !== 'ACTIVE';
     }).map(function (a) {
       var nm = a.campanha || a.nome || '';
-      var cat = catFromKey(inv[a.id]) || catFromName(nm);
+      var key = inv[a.id] || keyBySig(a);
+      var cat = catFromKey(key) || catFromName(nm);
+      var card = cardFor(key);
+      var tag = card && card.reception ? (String(card.reception).match(/^#[0-9.]+/) || [''])[0] : '';
+      var mc = nm.match(/^\s*\[?(\d{2}\/\d{2}\/\d{4})\]?/);
       var rows = (a.daily || []).filter(inPeriod);
       var sp = 0, cv = 0, vw = 0, ck = 0, last = '';
       rows.forEach(function (x) { sp += x.spent || 0; cv += x.convs || 0; vw += x.views || 0; ck += x.clicks || 0; if ((x.spent || 0) > 0) last = x.iso || rowISO(x); });
-      return { id: a.id, n: nm.replace(/^\s*\[?\d{2}\/\d{2}\/\d{4}\]?\s*/, ''), st: a.status, cat: cat, sp: sp, cv: cv, vw: vw, ck: ck, last: last };
+      return { id: a.id, n: nm.replace(/^\s*\[?\d{2}\/\d{2}\/\d{4}\]?\s*/, ''), st: a.status, cat: cat, sp: sp, cv: cv, vw: vw, ck: ck, last: last, tag: tag, frase: card ? card.reception : '', num: card ? card.num : '', criada: mc ? mc[1] : (a.criado ? a.criado.split('-').reverse().join('/') : '') };
     }).filter(function (o) {
       return o.sp > 0 && (selectedCat === 'todos' || o.cat === selectedCat);
     }).sort(function (a, b) { return b.sp - a.sp; });
@@ -130,7 +167,7 @@
       + '<div class="pz-chip"><small>Conversas geradas</small><b>' + fmtN(tc) + '</b></div></div><div class="pz-grid">';
     O.forEach(function (o, i) {
       h += '<div class="pz-card' + (o.st === 'ARCHIVED' ? ' arq' : '') + '"' + (i >= 9 ? ' data-x="1" style="display:none"' : '') + '>'
-        + '<div class="pz-top"><div><div class="pz-title">' + o.n + '</div><div class="pz-sub">' + (o.cat ? CATS[o.cat] : 'Sem categoria') + '</div></div><span class="pz-badge">' + (ST[o.st] || 'Desativado') + '</span></div>'
+        + '<div class="pz-top"><div><div class="pz-title">' + (o.tag ? '<span class="fx-tag">' + o.tag + '</span>' : '') + o.n + '</div><div class="pz-sub">' + (o.criada ? 'Criada em ' + o.criada + ' · ' : '') + (o.cat ? CATS[o.cat] : 'Sem categoria') + '</div>' + (o.frase ? '<div class="fx-frase">' + o.frase + '</div>' : '') + '</div><span class="pz-badge">' + (ST[o.st] || 'Desativado') + '</span></div>'
         + '<div class="pz-stop"><div><small>Último dia com gasto ' + (selectedDateFrom || selectedDateTo ? 'no período' : '') + '</small><b>' + fmtD(o.last) + '</b></div></div>'
         + '<div class="pz-m"><div><small>Gasto</small><b>' + fmtR(o.sp) + '</b></div><div><small>Conversas</small><b>' + fmtN(o.cv) + '</b></div><div><small>Custo/conv.</small><b>' + (o.cv ? fmtR(o.sp / o.cv) : '—') + '</b></div></div></div>';
     });
