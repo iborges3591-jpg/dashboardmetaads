@@ -1,0 +1,29 @@
+name: Conferir Dashboard Meta Ads
+
+on:
+  schedule:
+    # 7h46, 9h46, 14h46 e 19h46 de Cuiabá
+    - cron: "46 11,13,18,23 * * *"
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Disparar a atualização mesmo se já estiver em dia"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir e corrigir
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          FORCAR: ${{ inputs.forcar }}
+        run: python .github/conferidor.py
