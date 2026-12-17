@@ -16,7 +16,7 @@ IMG_DIR = os.path.join("fotos", "auto")
 STATUSES = ["ACTIVE", "PAUSED", "CAMPAIGN_PAUSED", "ADSET_PAUSED", "ARCHIVED",
             "DISAPPROVED", "PENDING_REVIEW", "WITH_ISSUES", "IN_PROCESS"]
 
-FRASE = re.compile(r"#\d+(?:\.\d+)?\s+[^\"\\\n]{3,160}")
+FRASE = re.compile(r"#\d+(?:\.\d+)?\s+[^\n]{3,160}")
 
 
 def get(url, params):
@@ -36,6 +36,26 @@ def paged(url, params):
         url = (b.get("paging") or {}).get("next")
         p = {}
     return out
+
+
+def walk(o, acc):
+    """Junta todos os textos do criativo, abrindo JSON que vem dentro de texto
+    (a mensagem de boas-vindas do WhatsApp vem assim, com acentos escapados)."""
+    if isinstance(o, dict):
+        for v in o.values():
+            walk(v, acc)
+    elif isinstance(o, list):
+        for v in o:
+            walk(v, acc)
+    elif isinstance(o, str):
+        t = o.strip()
+        if t[:1] in "{[":
+            try:
+                walk(json.loads(t), acc)
+                return
+            except Exception:
+                pass
+        acc.append(o)
 
 
 def first_line(s):
@@ -75,10 +95,10 @@ def main():
             "criado": (ad.get("created_time") or "")[:10],
             "ig": cr.get("instagram_permalink_url", ""),
         }
-        blob = json.dumps({k: cr.get(k) for k in ("object_story_spec", "asset_feed_spec", "body", "title")},
-                          ensure_ascii=False)
-        m = FRASE.search(blob)
-        item["frase"] = m.group(0).strip() if m else old.get("frase", "")
+        textos = []
+        walk([cr.get(k) for k in ("object_story_spec", "asset_feed_spec", "body", "title")], textos)
+        achadas = [m.group(0).strip() for t in textos for m in FRASE.finditer(t)]
+        item["frase"] = achadas[0] if achadas else old.get("frase", "")
         oss = cr.get("object_story_spec") or {}
         ld = oss.get("link_data") or {}
         vd = oss.get("video_data") or {}

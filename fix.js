@@ -7,7 +7,7 @@
       pela data da última atualização (evita o erro da virada para 2027).
    4) Subtítulo do topo mostra o período real dos dados. */
 (function () {
-  var FX = { data: null, hist: null };
+  var FX = { data: null, hist: null, auto: {}, extraMeta: {} };
   var ACTIVE = ADS.map(function (a) { return a.id; });
   var CATS = { apo: 'Aposentadoria PcD', aux: 'Auxílio-Acidente', trab: 'Ação Trabalhista', pen: 'Pensão por Morte' };
   var ST = { PAUSED: 'Pausado', CAMPAIGN_PAUSED: 'Pausado', ADSET_PAUSED: 'Pausado', ARCHIVED: 'Arquivado', DELETED: 'Excluído', DISAPPROVED: 'Reprovado', ACTIVE: 'Ativo sem card' };
@@ -108,18 +108,21 @@
       ACTIVE.forEach(function (k) { if (ids[k]) activeMeta[ids[k]] = 1; });
     }
     return FX.hist.anuncios.filter(function (a) {
+      if (FX.extraMeta[a.id]) return false;
       return ids ? !activeMeta[a.id] : a.status !== 'ACTIVE';
     }).map(function (a) {
       var nm = a.campanha || a.nome || '';
       var key = inv[a.id] || keyBySig(a);
       var cat = catFromKey(key) || catFromName(nm);
       var card = cardFor(key);
-      var tag = card && card.reception ? (String(card.reception).match(/^#[0-9.]+/) || [''])[0] : '';
+      var au = FX.auto[a.id] || {};
+      var frase = (card && card.reception) || au.frase || '';
+      var tag = frase ? (String(frase).match(/^#[0-9.]+/) || [''])[0] : '';
       var mc = nm.match(/^\s*\[?(\d{2}\/\d{2}\/\d{4})\]?/);
       var rows = (a.daily || []).filter(inPeriod);
       var sp = 0, cv = 0, vw = 0, ck = 0, last = '';
       rows.forEach(function (x) { sp += x.spent || 0; cv += x.convs || 0; vw += x.views || 0; ck += x.clicks || 0; if ((x.spent || 0) > 0) last = x.iso || rowISO(x); });
-      return { id: a.id, n: nm.replace(/^\s*\[?\d{2}\/\d{2}\/\d{4}\]?\s*/, ''), st: a.status, cat: cat, sp: sp, cv: cv, vw: vw, ck: ck, last: last, tag: tag, frase: card ? card.reception : '', num: card ? card.num : '', criada: mc ? mc[1] : (a.criado ? a.criado.split('-').reverse().join('/') : '') };
+      return { id: a.id, n: nm.replace(/^\s*\[?\d{2}\/\d{2}\/\d{4}\]?\s*/, ''), st: a.status, cat: cat, sp: sp, cv: cv, vw: vw, ck: ck, last: last, tag: tag, frase: frase, num: card ? card.num : '', criada: mc ? mc[1] : ((a.criado || au.criado) ? String(a.criado || au.criado).split('-').reverse().join('/') : '') };
     }).filter(function (o) {
       return o.sp > 0 && (selectedCat === 'todos' || o.cat === selectedCat);
     }).sort(function (a, b) { return b.sp - a.sp; });
@@ -207,6 +210,41 @@
     keep.forEach(function (a) { ADS.push(a); });
   }
 
+  // Anúncios ATIVOS na Meta que não têm card no index.html: o card é montado
+  // automaticamente com os dados do historico.json e do ads_auto.json (nome, frase #, capa).
+  var CATL = { apo: 'Aposentadoria PcD', aux: 'Auxílio-Acidente', trab: 'Ação Trabalhista', pen: 'Pensão por Morte' };
+  function addAutoCards() {
+    if (!FX.hist) return;
+    var ids = (FX.data && FX.data.ids) || {}, inv = {};
+    Object.keys(ids).forEach(function (k) { inv[ids[k]] = k; });
+    FX.hist.anuncios.forEach(function (a) {
+      if (a.status !== 'ACTIVE') return;
+      var key = inv[a.id] || keyBySig(a);
+      if (key && ACTIVE.indexOf(key) >= 0) return;            // já tem card ativo
+      var card = cardFor(key);
+      if (card) {                                             // card antigo reativado na Meta
+        if (Array.isArray(FX.data && FX.data[key]) && FX.data[key].length) card.daily = FX.data[key];
+        ADS.push(card); ACTIVE.push(key); FX.extraMeta[a.id] = 1; return;
+      }
+      var au = FX.auto[a.id] || {}, nm = a.campanha || au.campanha || a.nome || '';
+      var frase = au.frase || '', tag = (frase.match(/^#[0-9.]+/) || [''])[0];
+      var cat = catFromName(nm + ' ' + (au.titulo || '')) || 'aux';
+      var id = 'auto_' + a.id;
+      ADS.push({
+        id: id, cat: cat, catLabel: CATL[cat], num: tag ? 'Anúncio ' + tag : 'Anúncio novo', person: '',
+        headline: (au.titulo || nm.replace(/^\s*\[?\d{2}\/\d{2}\/\d{4}\]?\s*/, '')).toUpperCase(),
+        reception: frase || nm, igUrl: au.ig || '',
+        bgGradient: 'linear-gradient(160deg, #1B3464 0%, #2d5fa3 60%, #1B4B3B 100%)',
+        imgFile: au.img || '', auto: true,
+        daily: (a.daily || []).map(function (x) {
+          return { date: x.date, iso: x.iso, views: x.views || 0, clicks: x.clicks || 0, convs: x.convs || 0,
+                   spent: x.spent || 0, costPerConv: x.convs ? +(x.spent / x.convs).toFixed(2) : 0, budget: 0 };
+        })
+      });
+      ACTIVE.push(id); FX.extraMeta[a.id] = 1;
+    });
+  }
+
   renderAll = function () {
     renderKPIs();
     renderIntel();
@@ -218,11 +256,14 @@
 
   Promise.all([
     fetch('historico.json?' + Date.now()).then(function (r) { return r.json(); }),
+    fetch('ads_auto.json?' + Date.now()).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
     FX.data ? null : fetch('data.json?' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return null; })
   ]).then(function (res) {
     FX.hist = res[0];
-    if (!FX.data && res[1]) initDatePicker(res[1]);
+    FX.auto = res[1] || {};
+    if (!FX.data && res[2]) initDatePicker(res[2]);
     syncActive();
+    addAutoCards();
     renderAll();
   }).catch(function () {
     var el = document.getElementById('paused-fx');
