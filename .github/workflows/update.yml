@@ -41,10 +41,17 @@ jobs:
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
         run: python fetch_historico.py
+
+      - name: Descobrir anúncios novos (nome, frase # e capa)
+        continue-on-error: true
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: python auto_ads.py
+
       - name: Commitar e publicar data.json atualizado
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json historico.json
+          git add data.json historico.json ads_auto.json fotos/auto
           git diff --staged --quiet || git commit -m "Atualizar Dashboard Meta Ads #${{ github.run_number }}"
           git push
