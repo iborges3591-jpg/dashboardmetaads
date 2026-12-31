@@ -6238,7 +6238,7 @@
     },
     {
       "date": "30/12",
-      "views": 3610,
+      "views": 3613,
       "clicks": 12,
       "convs": 9,
       "costPerConv": 3.38,
@@ -6248,11 +6248,11 @@
     },
     {
       "date": "31/12",
-      "views": 517,
+      "views": 851,
       "clicks": 1,
       "convs": 0,
       "costPerConv": 0.0,
-      "spent": 5.18,
+      "spent": 8.57,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -9872,11 +9872,11 @@
     },
     {
       "date": "31/12",
-      "views": 229,
-      "clicks": 3,
-      "convs": 1,
-      "costPerConv": 3.53,
-      "spent": 3.53,
+      "views": 361,
+      "clicks": 6,
+      "convs": 2,
+      "costPerConv": 2.63,
+      "spent": 5.26,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -12542,11 +12542,11 @@
     },
     {
       "date": "31/12",
-      "views": 739,
-      "clicks": 7,
-      "convs": 1,
-      "costPerConv": 6.54,
-      "spent": 6.54,
+      "views": 1166,
+      "clicks": 14,
+      "convs": 5,
+      "costPerConv": 2.13,
+      "spent": 10.66,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -13004,11 +13004,11 @@
     },
     {
       "date": "31/12",
-      "views": 297,
-      "clicks": 7,
-      "convs": 4,
-      "costPerConv": 1.23,
-      "spent": 4.92,
+      "views": 485,
+      "clicks": 11,
+      "convs": 7,
+      "costPerConv": 1.09,
+      "spent": 7.6,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -13456,21 +13456,21 @@
     },
     {
       "date": "30/12",
-      "views": 2434,
+      "views": 2435,
       "clicks": 36,
       "convs": 21,
       "costPerConv": 1.14,
-      "spent": 23.92,
+      "spent": 23.93,
       "budget": 40,
       "iso": "2026-12-30"
     },
     {
       "date": "31/12",
-      "views": 820,
-      "clicks": 12,
-      "convs": 8,
-      "costPerConv": 0.94,
-      "spent": 7.53,
+      "views": 1323,
+      "clicks": 17,
+      "convs": 11,
+      "costPerConv": 1.07,
+      "spent": 11.79,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -14334,7 +14334,7 @@
     },
     {
       "date": "30/12",
-      "views": 3171,
+      "views": 3172,
       "clicks": 19,
       "convs": 7,
       "costPerConv": 4.99,
@@ -14344,11 +14344,11 @@
     },
     {
       "date": "31/12",
-      "views": 721,
+      "views": 1035,
       "clicks": 3,
       "convs": 0,
       "costPerConv": 0.0,
-      "spent": 8.58,
+      "spent": 12.31,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -14776,11 +14776,11 @@
     },
     {
       "date": "31/12",
-      "views": 624,
-      "clicks": 5,
-      "convs": 0,
-      "costPerConv": 0.0,
-      "spent": 8.07,
+      "views": 847,
+      "clicks": 6,
+      "convs": 1,
+      "costPerConv": 11.63,
+      "spent": 11.63,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -15208,11 +15208,11 @@
     },
     {
       "date": "31/12",
-      "views": 879,
-      "clicks": 3,
-      "convs": 1,
-      "costPerConv": 12.45,
-      "spent": 12.45,
+      "views": 1163,
+      "clicks": 6,
+      "convs": 4,
+      "costPerConv": 4.1,
+      "spent": 16.4,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -15862,21 +15862,21 @@
     },
     {
       "date": "30/12",
-      "views": 5928,
+      "views": 5932,
       "clicks": 13,
       "convs": 4,
-      "costPerConv": 14.08,
-      "spent": 56.32,
+      "costPerConv": 14.1,
+      "spent": 56.38,
       "budget": 40,
       "iso": "2026-12-30"
     },
     {
       "date": "31/12",
-      "views": 1714,
-      "clicks": 3,
-      "convs": 2,
-      "costPerConv": 9.43,
-      "spent": 18.85,
+      "views": 2244,
+      "clicks": 5,
+      "convs": 4,
+      "costPerConv": 6.27,
+      "spent": 25.09,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -16396,11 +16396,11 @@
     },
     {
       "date": "31/12",
-      "views": 1043,
-      "clicks": 1,
-      "convs": 1,
-      "costPerConv": 9.9,
-      "spent": 9.9,
+      "views": 1451,
+      "clicks": 3,
+      "convs": 2,
+      "costPerConv": 7.03,
+      "spent": 14.05,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -16778,7 +16778,7 @@
     },
     {
       "date": "30/12",
-      "views": 3120,
+      "views": 3121,
       "clicks": 6,
       "convs": 4,
       "costPerConv": 7.0,
@@ -16788,11 +16788,11 @@
     },
     {
       "date": "31/12",
-      "views": 752,
+      "views": 1135,
       "clicks": 1,
       "convs": 2,
-      "costPerConv": 4.54,
-      "spent": 9.09,
+      "costPerConv": 5.96,
+      "spent": 11.91,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -17170,7 +17170,7 @@
     },
     {
       "date": "30/12",
-      "views": 3944,
+      "views": 3945,
       "clicks": 16,
       "convs": 6,
       "costPerConv": 5.19,
@@ -17180,11 +17180,11 @@
     },
     {
       "date": "31/12",
-      "views": 1580,
-      "clicks": 3,
-      "convs": 2,
-      "costPerConv": 5.92,
-      "spent": 11.85,
+      "views": 2143,
+      "clicks": 6,
+      "convs": 4,
+      "costPerConv": 4.24,
+      "spent": 16.94,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -17562,7 +17562,7 @@
     },
     {
       "date": "30/12",
-      "views": 6193,
+      "views": 6195,
       "clicks": 21,
       "convs": 6,
       "costPerConv": 8.46,
@@ -17572,11 +17572,11 @@
     },
     {
       "date": "31/12",
-      "views": 1370,
-      "clicks": 2,
-      "convs": 0,
-      "costPerConv": 0.0,
-      "spent": 13.79,
+      "views": 1812,
+      "clicks": 3,
+      "convs": 1,
+      "costPerConv": 18.44,
+      "spent": 18.44,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -17954,21 +17954,21 @@
     },
     {
       "date": "30/12",
-      "views": 3369,
+      "views": 3370,
       "clicks": 13,
       "convs": 8,
       "costPerConv": 4.14,
-      "spent": 33.13,
+      "spent": 33.14,
       "budget": 40,
       "iso": "2026-12-30"
     },
     {
       "date": "31/12",
-      "views": 875,
-      "clicks": 5,
-      "convs": 3,
-      "costPerConv": 3.32,
-      "spent": 9.96,
+      "views": 1250,
+      "clicks": 6,
+      "convs": 4,
+      "costPerConv": 3.44,
+      "spent": 13.78,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -18508,7 +18508,7 @@
     },
     {
       "date": "30/12",
-      "views": 4476,
+      "views": 4477,
       "clicks": 14,
       "convs": 2,
       "costPerConv": 19.34,
@@ -18518,11 +18518,11 @@
     },
     {
       "date": "31/12",
-      "views": 1300,
-      "clicks": 2,
+      "views": 1826,
+      "clicks": 5,
       "convs": 1,
-      "costPerConv": 10.99,
-      "spent": 10.99,
+      "costPerConv": 15.58,
+      "spent": 15.58,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -19062,11 +19062,11 @@
     },
     {
       "date": "31/12",
-      "views": 998,
+      "views": 1325,
       "clicks": 4,
       "convs": 1,
-      "costPerConv": 11.03,
-      "spent": 11.03,
+      "costPerConv": 14.84,
+      "spent": 14.84,
       "budget": 40,
       "iso": "2026-12-31"
     }
@@ -19434,11 +19434,11 @@
     },
     {
       "date": "31/12",
-      "views": 1013,
-      "clicks": 4,
+      "views": 1449,
+      "clicks": 5,
       "convs": 3,
-      "costPerConv": 3.24,
-      "spent": 9.72,
+      "costPerConv": 4.55,
+      "spent": 13.64,
       "budget": 40,
       "iso": "2026-12-31"
     }
